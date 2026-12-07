@@ -26,6 +26,8 @@
 
 项目基于 [HKUDS/nanobot](https://github.com/HKUDS/nanobot) 开源 Agent 框架学习并二次开发：复用了其 AgentLoop 的工具调用思想、Tool schema 抽象与多 Provider LLM 接入，业务层（编排、工具、流程引擎、状态机、评测）为本仓库独立实现。
 
+延伸阅读：[顶层设计](docs/DESIGN.md) · [工程笔记](docs/ENGINEERING_NOTES.md)
+
 ---
 
 <a id="features"></a>
@@ -299,7 +301,8 @@ queryweave/
 │       └── kb_docs/               # 政策知识库文档
 ├── data/public/                   # 公开数据集与来源说明
 ├── docs/
-│   ├── customer-service/          # 设计笔记、变更日志、项目画像
+│   ├── DESIGN.md                  # 顶层设计：职责边界、Agent Loop、评测体系
+│   ├── ENGINEERING_NOTES.md       # 工程笔记：问题 → 根因 → 方案 → 验证
 │   └── queryweave-architecture.svg
 ├── scripts/fetch_public_data.py   # 公开数据拉取与署名
 ├── tests/
