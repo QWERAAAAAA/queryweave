@@ -56,56 +56,48 @@
 
 ![订单查询](assets/07-order-query.png)
 
-### 5. 退款流程：模型只发起决策，引擎执行写库
+### 5. 退款流程
 
 用户要求退未发货订单，Agent 先说明政策与时效并提供快捷操作；点击“确认退款”后由确定性流程引擎生成退款单号 `RF20261207051421173`，全程可审计。
 
 ![退款流程](assets/08-refund-flow.png)
 
-### 6. 越权防护：资源归属校验
+### 6. 越权防护
 
 客户 C2032 登录后要求退款客户 C2031 的订单 `WA10000192`：Agent 不会透露该订单是否存在，只提示“没有在您名下找到这笔订单”，并引导从本人订单列表选择。接口层同样按资源归属校验，越权请求统一返回 403，避免探测资源存在性。
 
 ![越权防护](assets/09-unauthorized.png)
 
-### 7. 可观测性：评测工作台与 SSE 事件流
+### 7. 可观测性：评测工作台与审计回放
 
-同一条 SSE 流逐事件推送 `route → memory_sync → tool → delta → answer → done`，工作台同步展示意图、grounded 标志、任务图、工具参数与 Token 成本，实现一次对话全链路可回放。
+一次对话的 SSE 事件（`route → memory_sync → tool → delta → answer → done`）与全部决策数据都在工作台内可查；「数据库 / 链路」之间的分隔条可拖动调节高度，双击恢复默认。
 
-| 事件 | 含义 | 截图可见细节 |
-|---|---|---|
-| `route` | 规则路由命中 `policy_qa`，0 Token | `conf=0.7 method=rule` |
-| `memory_sync` | 读前记忆校验 | 自动载入 4 笔订单号 |
-| `tool` | Function Calling 执行 | `search_knowledge` 9ms、`query_logistics` 12ms |
-| `delta` / `answer` | 流式输出与最终答案 | 累计 189 字 |
-| `done` | 收尾与成本结算 | `grounded=true`，5580 tokens / ¥0.011 |
+| 数据库视图 | 内容 |
+|---|---|
+| 状态 | 意图、置信度、`grounded`、路由槽位、流程步骤与幂等键 |
+| 业务数据 | 工具调用、引用证据、检索命中（`doc_id` + 分块原文） |
+| 坐席视图 | 客户信号、案件摘要、工具链、数据契约 |
+| 会话状态 | `trace_id`、会话记忆、承诺台账与挂起态 |
 
-右侧「数据库 / 链路」双面板，中间可**拖动分隔条调节高度**（双击恢复默认）。
+<table>
+<tr>
+<td width="50%"><img src="assets/11-db-state.png" alt="状态视图"></td>
+<td width="50%"><img src="assets/12-db-business.png" alt="业务数据视图"></td>
+</tr>
+<tr>
+<td><img src="assets/13-db-agent.png" alt="坐席视图"></td>
+<td><img src="assets/14-db-session.png" alt="会话状态视图"></td>
+</tr>
+</table>
 
-**数据库面板**按用途分为四个视图，覆盖一次对话的全部可观测数据：
+链路面板的「载入审计」拉取最近 30 条 trace，点击条目即可回放该轮对话与决策，用于问题复现：
 
-| Tab | 内容 | 演示 |
-|---|---|---|
-| 状态 | 意图与置信度、`grounded` 标志、路由槽位、确定性流程步骤、幂等键、流程场景 | 退款流程产生 `flow_run_id` 与 `flow:refund:WA10000192` 幂等键，4 个步骤全部 `done` |
-| 业务数据 | 本轮工具调用、引用证据、检索命中（`doc_id` / 分数 / 分块原文） | 物流问题命中 `query_logistics`，召回 5 篇政策与企业文档 |
-| 坐席视图 | 客户信号、案件摘要、本轮工具调用链、数据契约 | 投诉场景识别“不满情绪”，建议转人工，并展示水位线校验 |
-| 会话状态 | `trace_id`、会话记忆、承诺台账与挂起态 | 跨轮记忆与未兑现承诺可逐项核对 |
-
-![数据库 · 状态](assets/11-db-state.png)
-
-![数据库 · 业务数据](assets/12-db-business.png)
-
-![数据库 · 坐席视图](assets/13-db-agent.png)
-
-![数据库 · 会话状态](assets/14-db-session.png)
-
-**链路面板**提供「载入审计」：拉取最近 30 条 trace，点击任意条目即可回放该轮对话与决策，用于问题复现与回归核对。
-
-![载入审计](assets/15-trace-audit.png)
-
-![审计回放](assets/16-trace-replay.png)
-
-![SSE 事件流细节](assets/05-observability-sse.png)
+<table>
+<tr>
+<td width="50%"><img src="assets/15-trace-audit.png" alt="审计列表"></td>
+<td width="50%"><img src="assets/16-trace-replay.png" alt="审计回放"></td>
+</tr>
+</table>
 
 ---
 
