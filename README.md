@@ -6,7 +6,7 @@
 
 **一个把模型自由度关进可审计、可恢复、可回归边界里的售后智能体系统。**
 
-[快速开始](#-快速开始) • [功能演示](#-功能演示) • [项目亮点](#-项目亮点) • [系统架构](#-系统架构) • [技术栈](#-技术栈) • [Agent 评测](#-agent-评测) • [项目结构](#-项目结构) • [能力边界](#-能力边界)
+[快速开始](#quick-start) • [功能演示](#features) • [项目亮点](#highlights) • [系统架构](#architecture) • [技术栈](#tech-stack) • [Agent 评测](#evaluation) • [项目结构](#structure) • [能力边界](#limitations)
 
 </div>
 
@@ -28,6 +28,8 @@
 
 ---
 
+<a id="features"></a>
+
 ## 🎬 功能演示
 
 ### 1. 登录与身份绑定
@@ -42,21 +44,49 @@
 
 ![对话首页](assets/02-chat-loggedin.png)
 
-### 3. RAG 政策问答：回答有据可依
+### 3. 政策问答：回答有据可依
 
-用户问“退款多久能到账”，系统检索政策文档后作答，不编造时效与单号。
+用户问“屏幕坏了能换吗”，系统混合检索政策与保修文档，按签收天数、保修期给出分层答案，并标注依据来源。
 
-![RAG 问答](assets/03-chat-rag-demo.png)
+![政策问答](assets/06-policy-qa.png)
 
-### 4. 可观测性：评测工作台与 SSE 事件流
+### 4. 订单查询：状态与物流轨迹实时查证
 
-同一条 SSE 流推送路由、工具调用、流式输出和最终答案；工作台同步展示意图、 grounded 标志、任务图与成本。
+用户问“帮我查一下 WA10000192 到哪了”，Agent 查订单与物流轨迹，发现 475 小时无更新后判定疑似漏发并发起查件单。
+
+![订单查询](assets/07-order-query.png)
+
+### 5. 退款流程：模型只发起决策，引擎执行写库
+
+用户要求退未发货订单，Agent 先说明政策与时效并提供快捷操作；点击“确认退款”后由确定性流程引擎生成退款单号 `RF20261207051421173`，全程可审计。
+
+![退款流程](assets/08-refund-flow.png)
+
+### 6. 越权防护：资源归属校验
+
+客户 C2031 携带自己的令牌访问客户 C2148 的订单履约单，接口在反查资源归属后返回 403，不泄露资源是否存在。
+
+![越权防护](assets/09-unauthorized.png)
+
+### 7. 可观测性：评测工作台与 SSE 事件流
+
+同一条 SSE 流逐事件推送 `route → memory_sync → tool → delta → answer → done`，工作台同步展示意图、grounded 标志、任务图、工具参数与 Token 成本，实现一次对话全链路可回放。
+
+| 事件 | 含义 | 截图可见细节 |
+|---|---|---|
+| `route` | 规则路由命中 `policy_qa`，0 Token | `conf=0.7 method=rule` |
+| `memory_sync` | 读前记忆校验 | 自动载入 4 笔订单号 |
+| `tool` | Function Calling 执行 | `search_knowledge` 9ms、`query_logistics` 12ms |
+| `delta` / `answer` | 流式输出与最终答案 | 累计 189 字 |
+| `done` | 收尾与成本结算 | `grounded=true`，5580 tokens / ¥0.011 |
 
 ![评测工作台](assets/04-eval-workbench.png)
 
-![SSE 可观测性](assets/05-observability-sse.png)
+![SSE 事件流细节](assets/05-observability-sse.png)
 
 ---
+
+<a id="highlights"></a>
 
 ## ✨ 项目亮点
 
@@ -80,6 +110,8 @@
 
 ---
 
+<a id="architecture"></a>
+
 ## 🏗️ 系统架构
 
 ![系统架构](docs/queryweave-architecture.svg)
@@ -101,6 +133,8 @@
 
 ---
 
+<a id="tech-stack"></a>
+
 ## 🛠️ 技术栈
 
 | 模块 | 技术 | 作用 |
@@ -115,6 +149,8 @@
 | 可靠性 | DB 租约锁 / 幂等键 / 备用模型降级 | 会话单飞、防重复、容错 |
 
 ---
+
+<a id="quick-start"></a>
 
 ## 🚀 快速开始
 
@@ -196,6 +232,8 @@ python -m queryweave.customer_service.eval.runner badcases 100 2
 
 ---
 
+<a id="evaluation"></a>
+
 ## 📊 Agent 评测
 
 ### 评测分层
@@ -229,6 +267,8 @@ python -m queryweave.customer_service.eval.runner badcases 100 2
 ```
 
 ---
+
+<a id="structure"></a>
 
 ## 📁 项目结构
 
@@ -277,6 +317,8 @@ queryweave/
 ```
 
 ---
+
+<a id="limitations"></a>
 
 ## 🚧 能力边界
 

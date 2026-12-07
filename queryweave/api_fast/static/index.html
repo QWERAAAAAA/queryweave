@@ -875,7 +875,7 @@
         if ((summ.actions || []).length) lines.push(`已处理：${summ.actions.join('、')}`);
         dataBody.append(group('案件摘要 · 上下文压缩', 'long-term memory', (bd) => bd.append(code(lines.join('\n')))));
       }
-      const snapshots = summ.order_state || {};
+      const snapshots = (summ || {}).order_state || {};
       if (Object.keys(snapshots).length) {
         const lines = Object.entries(snapshots).map(
           ([no, snap], i) => `${i + 1}. ${no} · ${snap.status || '—'} · ${snap.refund_no || '无退款单'} · 同步于 ${snap.synced_at || '—'}`,
