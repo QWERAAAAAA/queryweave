@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="990" viewBox="0 0 1240 990" font-family="PingFang SC, Microsoft YaHei, Helvetica, sans-serif">
+  <rect x="0" y="0" width="1240" height="990" fill="#FFFFFF"/>
+  <text x="620" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#333333">QueryWeave：电商售后客服 Agent 系统架构</text>
+
+  <!-- 第一层：前端 -->
+  <rect x="70" y="55" width="1100" height="110" fill="#FFF7DB" stroke="#E8C868" stroke-width="1.5"/>
+  <text x="620" y="78" text-anchor="middle" font-size="15" fill="#A08040">第一层：前端 WebUI（React 18）</text>
+  <rect x="110" y="90" width="460" height="58" fill="#EAF4FC" stroke="#4A90C4" stroke-width="1.2"/>
+  <text x="340" y="115" text-anchor="middle" font-size="15" fill="#263238">对话窗口 ChatWindow</text>
+  <text x="340" y="136" text-anchor="middle" font-size="12.5" fill="#456">推理过程 / 工具链实时可视化</text>
+  <rect x="620" y="90" width="500" height="58" fill="#EAF4FC" stroke="#4A90C4" stroke-width="1.2"/>
+  <text x="870" y="115" text-anchor="middle" font-size="15" fill="#263238">坐席评测工作台</text>
+  <text x="870" y="136" text-anchor="middle" font-size="12.5" fill="#456">会话轨迹 / 承诺台账 / Bad Case 标注</text>
+
+  <line x1="620" y1="165" x2="620" y2="208" stroke="#8E7AB5" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <polygon points="620,213 615,203 625,203" fill="#8E7AB5"/>
+  <text x="640" y="192" font-size="13" fill="#7B5EA7">SSE 事件流 + JSON 双通道</text>
+
+  <!-- 第二层：FastAPI 后端 -->
+  <rect x="70" y="215" width="1100" height="150" fill="#FFF7DB" stroke="#E8C868" stroke-width="1.5"/>
+  <text x="620" y="238" text-anchor="middle" font-size="15" fill="#A08040">第二层：FastAPI 后端层</text>
+  <rect x="100" y="255" width="240" height="86" fill="#EAF4FC" stroke="#4A90C4" stroke-width="1.2"/>
+  <text x="220" y="282" text-anchor="middle" font-size="14.5" fill="#263238">Auth Route</text>
+  <text x="220" y="306" text-anchor="middle" font-size="12" fill="#456">验证码登录 / 令牌绑定</text>
+  <text x="220" y="326" text-anchor="middle" font-size="12" fill="#456">customer_id 身份注入</text>
+  <rect x="360" y="255" width="280" height="86" fill="#EAF4FC" stroke="#4A90C4" stroke-width="1.2"/>
+  <text x="500" y="282" text-anchor="middle" font-size="14.5" fill="#263238">Chat Route</text>
+  <text x="500" y="306" text-anchor="middle" font-size="12" fill="#456">/v1/chat/turns（JSON）</text>
+  <text x="500" y="326" text-anchor="middle" font-size="12" fill="#456">/v1/chat/turns/stream（SSE）</text>
+  <rect x="660" y="255" width="250" height="86" fill="#EAF4FC" stroke="#4A90C4" stroke-width="1.2"/>
+  <text x="785" y="282" text-anchor="middle" font-size="14.5" fill="#263238">资源归属校验</text>
+  <text x="785" y="306" text-anchor="middle" font-size="12" fill="#456">_require_resource_owner</text>
+  <text x="785" y="326" text-anchor="middle" font-size="12" fill="#456">_require_admin（防 IDOR 越权）</text>
+  <rect x="930" y="255" width="230" height="86" fill="#EAF4FC" stroke="#4A90C4" stroke-width="1.2"/>
+  <text x="1045" y="282" text-anchor="middle" font-size="14.5" fill="#263238">业务端点</text>
+  <text x="1045" y="306" text-anchor="middle" font-size="12" fill="#456">查件 / 履约 / 对账</text>
+  <text x="1045" y="326" text-anchor="middle" font-size="12" fill="#456">Bad Case / 运维自检</text>
+
+  <line x1="620" y1="365" x2="620" y2="408" stroke="#8E7AB5" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <polygon points="620,413 615,403 625,403" fill="#8E7AB5"/>
+  <text x="640" y="392" font-size="13" fill="#7B5EA7">handle_turn（会话单飞）</text>
+
+  <!-- 第三层：Agentic Workflow 编排 -->
+  <rect x="70" y="420" width="1100" height="260" fill="#FFF7DB" stroke="#E8C868" stroke-width="1.5"/>
+  <text x="620" y="443" text-anchor="middle" font-size="15" fill="#A08040">第三层：Agentic Workflow 编排层（Python 自研，非 LangGraph）</text>
+  <rect x="100" y="460" width="520" height="92" fill="#EAF4FC" stroke="#4A90C4" stroke-width="1.2"/>
+  <text x="360" y="486" text-anchor="middle" font-size="14.5" fill="#263238">对话总编排 workflow.py</text>
+  <text x="360" y="510" text-anchor="middle" font-size="12" fill="#456">意图路由（规则优先 / LLM 兜底）→ 订单锚定恢复 → 挂起态消费</text>
+  <text x="360" y="532" text-anchor="middle" font-size="12" fill="#456">→ 输出守卫 guard_answer（无单据承诺拦截）→ 承诺台账入账</text>
+  <rect x="650" y="460" width="520" height="92" fill="#EAF4FC" stroke="#4A90C4" stroke-width="1.2"/>
+  <text x="910" y="486" text-anchor="middle" font-size="14.5" fill="#263238">Agent ReAct 工具循环 agent_loop.py</text>
+  <text x="910" y="510" text-anchor="middle" font-size="12" fill="#456">Function Calling 驱动 14 个工具；规则/LLM 路由直出 0-token 快捷路径</text>
+  <text x="910" y="532" text-anchor="middle" font-size="12" fill="#456">同签名重复调用熔断 · 6 步上限 · 工具 20s / LLM 45s / 流程 90s 超时</text>
+  <rect x="100" y="568" width="520" height="92" fill="#EAF4FC" stroke="#4A90C4" stroke-width="1.2"/>
+  <text x="360" y="594" text-anchor="middle" font-size="14.5" fill="#263238">确定性流程引擎 flows / playbook</text>
+  <text x="360" y="618" text-anchor="middle" font-size="12" fill="#456">13 类售后场景配置化编排（退款 / 改址 / 补发 / 查件 / 工单…）</text>
+  <text x="360" y="640" text-anchor="middle" font-size="12" fill="#456">模型只发起决策、引擎执行写库；白名单门禁 + 幂等键 + 逐步审计</text>
+  <rect x="650" y="568" width="520" height="92" fill="#EAF4FC" stroke="#4A90C4" stroke-width="1.2"/>
+  <text x="910" y="594" text-anchor="middle" font-size="14.5" fill="#263238">Context Engineering</text>
+  <text x="910" y="618" text-anchor="middle" font-size="12" fill="#456">提示词动态注入：挂起诉求 / 未兑现承诺 / 不满信号 / 工单回执</text>
+  <text x="910" y="640" text-anchor="middle" font-size="12" fill="#456">检查点持久化、崩溃续跑不重放工具；高风险场景确定性转人工</text>
+
+  <line x1="620" y1="680" x2="620" y2="723" stroke="#8E7AB5" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <polygon points="620,728 615,718 625,718" fill="#8E7AB5"/>
+  <text x="640" y="707" font-size="13" fill="#7B5EA7">工具调用 / 检索 / 状态读写</text>
+
+  <!-- 第四层：工具与存储 -->
+  <rect x="70" y="735" width="1100" height="195" fill="#FFF7DB" stroke="#E8C868" stroke-width="1.5"/>
+  <text x="620" y="758" text-anchor="middle" font-size="15" fill="#A08040">第四层：工具 / 模型 / 存储层</text>
+  <rect x="100" y="775" width="190" height="130" fill="#EAF4FC" stroke="#4A90C4" stroke-width="1.2"/>
+  <text x="195" y="802" text-anchor="middle" font-size="14" fill="#263238">业务工具集</text>
+  <text x="195" y="826" text-anchor="middle" font-size="11.5" fill="#456">QueryOrder / 物流查询</text>
+  <text x="195" y="846" text-anchor="middle" font-size="11.5" fill="#456">SearchKnowledge</text>
+  <text x="195" y="866" text-anchor="middle" font-size="11.5" fill="#456">StartFlow / 转人工</text>
+  <text x="195" y="888" text-anchor="middle" font-size="11.5" fill="#456">14 个 Function Calling 工具</text>
+  <rect x="310" y="775" width="190" height="130" fill="#EAF4FC" stroke="#4A90C4" stroke-width="1.2"/>
+  <text x="405" y="802" text-anchor="middle" font-size="14" fill="#263238">RAG 检索引擎</text>
+  <text x="405" y="826" text-anchor="middle" font-size="11.5" fill="#456">pgvector + tsvector</text>
+  <text x="405" y="846" text-anchor="middle" font-size="11.5" fill="#456">RRF 融合 / 查询改写</text>
+  <text x="405" y="866" text-anchor="middle" font-size="11.5" fill="#456">文档去重 + 政策优先级</text>
+  <text x="405" y="888" text-anchor="middle" font-size="11.5" fill="#456">56 文档 / 168 chunk</text>
+  <rect x="520" y="775" width="190" height="130" fill="#EAF4FC" stroke="#4A90C4" stroke-width="1.2"/>
+  <text x="615" y="802" text-anchor="middle" font-size="14" fill="#263238">PostgreSQL</text>
+  <text x="615" y="826" text-anchor="middle" font-size="11.5" fill="#456">订单 / 工单 / 履约单</text>
+  <text x="615" y="846" text-anchor="middle" font-size="11.5" fill="#456">会话记忆 / 承诺台账</text>
+  <text x="615" y="866" text-anchor="middle" font-size="11.5" fill="#456">租约锁（TTL + 抢占）</text>
+  <text x="615" y="888" text-anchor="middle" font-size="11.5" fill="#456">唯一索引幂等键</text>
+  <rect x="730" y="775" width="190" height="130" fill="#EAF4FC" stroke="#4A90C4" stroke-width="1.2"/>
+  <text x="825" y="802" text-anchor="middle" font-size="14" fill="#263238">LLM 与容错链路</text>
+  <text x="825" y="826" text-anchor="middle" font-size="11.5" fill="#456">主模型 / 意图级改写</text>
+  <text x="825" y="846" text-anchor="middle" font-size="11.5" fill="#456">备用模型自动降级</text>
+  <text x="825" y="866" text-anchor="middle" font-size="11.5" fill="#456">网络抖动退避重试</text>
+  <text x="825" y="888" text-anchor="middle" font-size="11.5" fill="#456">独立 Judge 模型（可选）</text>
+  <rect x="940" y="775" width="220" height="130" fill="#EAF4FC" stroke="#4A90C4" stroke-width="1.2"/>
+  <text x="1050" y="802" text-anchor="middle" font-size="14" fill="#263238">Agent 评测飞轮</text>
+  <text x="1050" y="826" text-anchor="middle" font-size="11.5" fill="#456">Golden Set 规则断言</text>
+  <text x="1050" y="846" text-anchor="middle" font-size="11.5" fill="#456">LLM-as-a-Judge 语义评审</text>
+  <text x="1050" y="866" text-anchor="middle" font-size="11.5" fill="#456">480 条意图回归 / 故障注入</text>
+  <text x="1050" y="888" text-anchor="middle" font-size="11.5" fill="#456">Bad Case → 金标回流防复发</text>
+
+  <text x="620" y="958" text-anchor="middle" font-size="12.5" fill="#777">
+    设计要点：资金类写操作由确定性引擎执行、全过程可审计；会话串行使用数据库租约锁（非 Redis）；检索召回与排序质量由 135 条评测持续验证。
+  </text>
+</svg>

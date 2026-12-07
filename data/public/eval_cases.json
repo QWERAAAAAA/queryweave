@@ -1,0 +1,3365 @@
+{
+  "total": 480,
+  "cases": [
+    {
+      "id": "bitext-0000",
+      "message": "question about cancelling order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0001",
+      "message": "i have a question about cancelling oorder {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0002",
+      "message": "i need help cancelling puchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0003",
+      "message": "I need to cancel purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0004",
+      "message": "I cannot afford this order, cancel purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0005",
+      "message": "can you help me cancel order {{Order Number}}?",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0006",
+      "message": "I can no longer afford order {{Order Number}}, cancel it",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0007",
+      "message": "I am trying to cancel purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0008",
+      "message": "I have got to cancel purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0009",
+      "message": "i need help canceling purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0010",
+      "message": "i dont know what to do to cancel order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0011",
+      "message": "I have a problem with cancelling purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0012",
+      "message": "problem with canceling purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0013",
+      "message": "can you help me canceling order {{Order Number}}?",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0014",
+      "message": "help  me canceling purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0015",
+      "message": "can you help me cancel purchase {{Order Number}}?",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0016",
+      "message": "what do I have to do to cancel purchase {{Order Number}}?",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0017",
+      "message": "I bought the same item twice, cancel order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0018",
+      "message": "need help with canceling order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0019",
+      "message": "i want assistance canceling order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0020",
+      "message": "I'm trying to cancel order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0021",
+      "message": "i have problems with canceling order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0022",
+      "message": "assistance with cancelling pucrhase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0023",
+      "message": "need help with canceling purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0024",
+      "message": "help cnceling order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0025",
+      "message": "i want assistance cancelling order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0026",
+      "message": "need assistance cancelling order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0027",
+      "message": "problem with cancelling order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0028",
+      "message": "assistnace cancelling order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0029",
+      "message": "have a problem with canceling order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0030",
+      "message": "i need help with canceling purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0031",
+      "message": "assistance with cancelling pucrhase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0032",
+      "message": "want assistance to cancel order  {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0033",
+      "message": "i do not know how i can cancel purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0034",
+      "message": "need assistance to cancel order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0035",
+      "message": "can you help me cancel purchase {{Order Number}}?",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0036",
+      "message": "I can no longer afford purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0037",
+      "message": "i need assistance canceling purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0038",
+      "message": "I would like to cancel purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0039",
+      "message": "i do not want these article i try to cancel order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0040",
+      "message": "i need help to cancel purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0041",
+      "message": "I have got to cancel purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0042",
+      "message": "problems with cancelling order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0043",
+      "message": "I need help canceling purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0044",
+      "message": "assistance canceling purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0045",
+      "message": "could ya help me cancel order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0046",
+      "message": "could you help me cancelling order {{Order Number}} ?",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0047",
+      "message": "cance order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0048",
+      "message": "assistance cancelling purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0049",
+      "message": "assistance with canceling purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0050",
+      "message": "canceling order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0051",
+      "message": "how to cancel order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0052",
+      "message": "help me cancelling purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0053",
+      "message": "have a question about cancelling order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0054",
+      "message": "I can't afford purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0055",
+      "message": "assistance with canceling purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0056",
+      "message": "I ordered some item, cancel purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0057",
+      "message": "i need help cancelling order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0058",
+      "message": "I can't afford order {{Order Number}}, help me cancelling it",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0059",
+      "message": "I do not know how I can cancel purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "cancel_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0060",
+      "message": "want help to see the termination charge",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0061",
+      "message": "what do I have to do to check the cancellation charges?",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0062",
+      "message": "help to check the early termination charge",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0063",
+      "message": "show me the cancellation penalty",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0064",
+      "message": "where can I check the bloody cancellation penalties?",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0065",
+      "message": "I want assistance to see the early exit penalty",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0066",
+      "message": "assistance checking the withdrawal penalties",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0067",
+      "message": "is it possible to see the early exit fees?",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0068",
+      "message": "is it possible to check the withdrawal charges",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0069",
+      "message": "wanna see the fucking withdrawal charges how can i do it",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0070",
+      "message": "what do I need to do to see the early exit penalty?",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0071",
+      "message": "I try to check the early termination fees",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0072",
+      "message": "I tryh to check the termination fees",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0073",
+      "message": "can you help me to check the early termination charge ?",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0074",
+      "message": "assistance to see thd early termination fee",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0075",
+      "message": "where to see the cancellation fee?",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0076",
+      "message": "where can i see the early termination fees",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0077",
+      "message": "i need help to check the cancellation penalty",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0078",
+      "message": "where do i see the withdrawal penalty",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0079",
+      "message": "I want help to see the termination charges",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0080",
+      "message": "how to see the cancellation fees?",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0081",
+      "message": "what are the early exit penalties?",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0082",
+      "message": "I can't find the cancellation penalty, can you help me?",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0083",
+      "message": "I do not know how to check the early termination penalties",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0084",
+      "message": "wannasee the cancellation penalties can uhelp me",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0085",
+      "message": "I need help to see the cancellation fee",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0086",
+      "message": "what do i need to do to see the early terminaion charges",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0087",
+      "message": "see early exit penalties",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0088",
+      "message": "is it possible to see the withdrawal penalties",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0089",
+      "message": "can you help me see the withdrawal charge?",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0090",
+      "message": "could ya help me to check the termination fee",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0091",
+      "message": "how to see the early exit charge?",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0092",
+      "message": "how can I check the early exit fees?",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0093",
+      "message": "I have to see the withdrawal fees",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0094",
+      "message": "I can't find the early termination penalties, help me",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0095",
+      "message": "I do not know how I can see the cancellation fees",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0096",
+      "message": "need assistance seeing the termination charge",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0097",
+      "message": "I have to see the early termination penalty",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0098",
+      "message": "wanna check the termination penalties",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0099",
+      "message": "see cancellation charge",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0100",
+      "message": "I do not know what to do to see the withdrawal fee",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0101",
+      "message": "assistance to check the early exit fees",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0102",
+      "message": "help me to check the withdrawal charges",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0103",
+      "message": "I want help to check the termination penalties",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0104",
+      "message": "what is the early exit penalty",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0105",
+      "message": "I do not know how to see the withdrawal charges",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0106",
+      "message": "assistance to check the early exit penalty",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0107",
+      "message": "I am trying to see the early exit penalties",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0108",
+      "message": "I want to check the early exit fees, can you help me?",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0109",
+      "message": "is  it possible to see the early termination penalty",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0110",
+      "message": "I want assistance seeing the bloody cancellation fee",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0111",
+      "message": "how to see the termination penalty",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0112",
+      "message": "want help to check the early termination fees",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0113",
+      "message": "i dont know how i can check the early termination charges",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0114",
+      "message": "I have to check the fucking withdrawal charges, I need help",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0115",
+      "message": "I do not know how I can see the early exit fee",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0116",
+      "message": "I try to see the termination fee",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0117",
+      "message": "where to see the withdrawal charge",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0118",
+      "message": "I cannot find the termination fees, I need assistance",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0119",
+      "message": "help to see the early termination charge",
+      "expected_category": "CANCEL",
+      "expected_intent": "check_cancellation_fee",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0120",
+      "message": "can you help me see how long refunds take?",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0121",
+      "message": "help seeing under what circumstances can I request refunds",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0122",
+      "message": "I try to see in which situationscan I ask for refunds",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0123",
+      "message": "i need help checking in what cases can i ask  to be refunded",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0124",
+      "message": "check in what situations can I request a reimbursement",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0125",
+      "message": "i cant see ur money back policy",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0126",
+      "message": "I need to see in which cases can I request the damn refunds",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0127",
+      "message": "I am trying to check your money back guarantee",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0128",
+      "message": "help seeing your reimbursement policy",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0129",
+      "message": "in what cases can I ask foir a refund?",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0130",
+      "message": "I want to see how long refunds take",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0131",
+      "message": "i want help to see in what cases can irequest refunds",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0132",
+      "message": "I have to see how long reimbursements take, I need help",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0133",
+      "message": "need to check in which cases can i request an reimbursement",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0134",
+      "message": "I have to see in which situations can I ask to be refunded",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0135",
+      "message": "help to see your fucking money back policy",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0136",
+      "message": "help me check in which casesx can I ask for reimbursements",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0137",
+      "message": "could I see in what situations can I request my money back?",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0138",
+      "message": "could you show me inwhat cases can I ask for refunds?",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0139",
+      "message": "I have to see in what situations can I ask for a refund",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0140",
+      "message": "can I check in what cases can I request the damn refunds?",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0141",
+      "message": "I have to see how long reimbursements usually take, help me",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0142",
+      "message": "in what situations can i ask for a refund",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0143",
+      "message": "I need help seeing your refund policy",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0144",
+      "message": "are the charges of ur services reimbursable",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0145",
+      "message": "I am trying to see in which cases can I ask for refunds",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0146",
+      "message": "I need to see in which situations can I ask for a refund",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0147",
+      "message": "could I check in what cases can I ask to be reimbursed?",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0148",
+      "message": "I need to check your refund policy , how to do it?",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0149",
+      "message": "help me see in what cases can i request a reimbursement",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0150",
+      "message": "help me seeing ur refund policy",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0151",
+      "message": "in which situations can I ask for a goddamn reimbursement?",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0152",
+      "message": "want assistance seeing your money back policy",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0153",
+      "message": "could you help me check your money back guarantee?",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0154",
+      "message": "help seeing in what situations can I ask to be refunded",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0155",
+      "message": "I wouls like to see your money back guarantee, help me",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0156",
+      "message": "I want to see in what cases can I request refunds, help me",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0157",
+      "message": "I have to check how long reimbursements usually take",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0158",
+      "message": "can you help me seeing your refund policy?",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0159",
+      "message": "I want help seeing in which cases can I ask for a refund",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0160",
+      "message": "can you help me see in what cases can I ask to be refunded?",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0161",
+      "message": "I am trying to see in which cases can I ask to be refunded",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0162",
+      "message": "could I see in which cases can I request a fucking refund?",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0163",
+      "message": "I need to check in which cases can I ask for my money back",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0164",
+      "message": "can you help me check your goddamn reimbursement policy?",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0165",
+      "message": "i have to check in what cases can i ask for reimbursements",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0166",
+      "message": "want help seeing in which cases can i request a refund",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0167",
+      "message": "I cannot check your reimbursement policy",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0168",
+      "message": "assistance to check in whih cases can I ask for refunds",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0169",
+      "message": "help to check in what situations can I request a refund",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0170",
+      "message": "i want assistance seeing how long reimbursements take",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0171",
+      "message": "see how long refunds usually take",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0172",
+      "message": "help to see in which cases can I ask for refunds",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0173",
+      "message": "check in what cases can I request to be reimbursed",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0174",
+      "message": "wanna see ni which situations can i ask for a refund",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0175",
+      "message": "I need help seeing how long reimbursements usually take",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0176",
+      "message": "wanna check in what cases can i request a refund",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0177",
+      "message": "want assistance to check your refund policy",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0178",
+      "message": "I want help to check in which cases can I ask for refunds",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0179",
+      "message": "need help to check in which cases can i ask to be refunded",
+      "expected_category": "REFUND",
+      "expected_intent": "check_refund_policy",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0180",
+      "message": "open a {{Account Type}} account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0181",
+      "message": "I do not have a freemium account, I try to register",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0182",
+      "message": "open nw {{Account Category}} account for daughter",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0183",
+      "message": "open {{Account Category}} cacount for wife",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0184",
+      "message": "want help to open a {{Account Type}} account for my dad",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0185",
+      "message": "what do i have to do to creare a {{Account Type}} account for my daughter",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0186",
+      "message": "i try to create a damn {{Account Category}} account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0187",
+      "message": "opneing new {{Account Category}} account for daughter",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0188",
+      "message": "can I open a standard account for my daughter?",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0189",
+      "message": "I don't have a {{Account Category}} account, how could I register?",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0190",
+      "message": "tell me more about opening premium accounts",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0191",
+      "message": "I have a question about opening standard accounts",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0192",
+      "message": "I have to create a {{Account Type}} acocunt for my fiance",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0193",
+      "message": "create premium account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0194",
+      "message": "can I open a freemium account?",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0195",
+      "message": "i have a problem with creating a {{Account Category}} account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0196",
+      "message": "where to open a {{Account Category}} account?",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0197",
+      "message": "i want assistance opening a {{Account Type}} account for my dad",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0198",
+      "message": "open {{Account Category}} account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0199",
+      "message": "I don't know how to open a platinum account for my dad",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0200",
+      "message": "i want assistance creating a pro account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0201",
+      "message": "I want assistance to open a {{Account Type}} account for my fiance",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0202",
+      "message": "creating new premium account for daughter",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0203",
+      "message": "i need assistance to open a {{Account Category}} account for my dad",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0204",
+      "message": "I don't know what to do to create a {{Account Type}} account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0205",
+      "message": "I don't know what to do to create a standard account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0206",
+      "message": "another {{Account Type}} acconut",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0207",
+      "message": "open {{Account Type}} account for wife",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0208",
+      "message": "wanna open a pro account for my fiance",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0209",
+      "message": "i dont know how to open a {{Account Category}} account for my daughter",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0210",
+      "message": "I am not registered, can you help me create a {{Account Type}} account?",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0211",
+      "message": "assistance creating a platinum account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0212",
+      "message": "creating {{Account Category}} account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0213",
+      "message": "i have a questio about creating platinum accounts",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0214",
+      "message": "opening {{Account Type}} account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0215",
+      "message": "how do I create a platinum account?",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0216",
+      "message": "open a gold account for my dad",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0217",
+      "message": "i want help to create a {{Account Category}} account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0218",
+      "message": "where could I open a premium account for my fiance?",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0219",
+      "message": "i have a questio about creating gold accounts",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0220",
+      "message": "create nbew {{Account Type}} account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0221",
+      "message": "need assistance with opening a {{Account Type}} account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0222",
+      "message": "where can I create a freemium account?",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0223",
+      "message": "what do I need to do to open a platinum account for my dad?",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0224",
+      "message": "another {{Account Category}} account for father",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0225",
+      "message": "where to create a standard account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0226",
+      "message": "create {{Account Category}} account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0227",
+      "message": "I have a problem with creating a {{Account Category}} account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0228",
+      "message": "would it be possible to open a {{Account Type}} account for my daughter?",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0229",
+      "message": "create {{Account Category}} account for wife",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0230",
+      "message": "open a standard acocunt",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0231",
+      "message": "i want information about creating a {{Account Category}} account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0232",
+      "message": "where to create a freemium account?",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0233",
+      "message": "nmeed help opening a premium account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0234",
+      "message": "i have got to create a {{Account Type}} account for my dad",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0235",
+      "message": "i need assistance creating a {{Account Type}} account for my dad",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0236",
+      "message": "can ya help me to open a gold account for my dad",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0237",
+      "message": "i have problems  with opening a {{Account Category}} account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0238",
+      "message": "I need assistance with opening a {{Account Category}} account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0239",
+      "message": "can ya help me to open an platinum account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "create_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0240",
+      "message": "change details on standard account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0241",
+      "message": "changing data on {{Account Category}} account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0242",
+      "message": "updating {{Account Category}} account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0243",
+      "message": "update details on pro account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0244",
+      "message": "correcting infornation on {{Account Type}} account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0245",
+      "message": "update info on standard account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0246",
+      "message": "modifying data on {{Account Category}} account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0247",
+      "message": "modifying data on gold account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0248",
+      "message": "edting info on standard account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0249",
+      "message": "editing details on standard account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0250",
+      "message": "edit {{Account Category}} account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0251",
+      "message": "edit info on platinum accunt",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0252",
+      "message": "modifying info on {{Account Category}} account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0253",
+      "message": "how to modify the damn information on my user?",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0254",
+      "message": "modifying details on platinum account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0255",
+      "message": "want assistance updating my account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0256",
+      "message": "can you help me to change the information on my profile?",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0257",
+      "message": "update {{Account Category}} account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0258",
+      "message": "editing standard account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0259",
+      "message": "can uhelp me to modify the data on my user",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0260",
+      "message": "change data on pro account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0261",
+      "message": "changing info on Goldaccount",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0262",
+      "message": "I would like to edit the damn information on my user",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0263",
+      "message": "i have got to change the details on my user i need help",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0264",
+      "message": "updating {{Account Type}} accojnt",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0265",
+      "message": "I want to modify the info on my user, I need assistance",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0266",
+      "message": "I would like to edit my user, will you help me?",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0267",
+      "message": "correcting details on standard account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0268",
+      "message": "want help editing my bloody personal data",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0269",
+      "message": "change details on pro account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0270",
+      "message": "modify gold account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0271",
+      "message": "changing info on {{Account Category}} account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0272",
+      "message": "editing information on platinum account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0273",
+      "message": "modifying ingormation on freemium account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0274",
+      "message": "modify details on premium account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0275",
+      "message": "I'd like to edit the data included on my user i need help",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0276",
+      "message": "modify information on freemium account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0277",
+      "message": "need help to edit the information on my user",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0278",
+      "message": "modify information on gold acfount",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0279",
+      "message": "updating gold account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0280",
+      "message": "chnge data on {{Account Category}} account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0281",
+      "message": "pudate {{Account Type}} account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0282",
+      "message": "modifying ddetails on gold account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0283",
+      "message": "update details on {{Account Category}} account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0284",
+      "message": "need help to modify my user information",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0285",
+      "message": "modifying info on gold account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0286",
+      "message": "i need help to correct the info on my user profile",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0287",
+      "message": "edit information on freemium account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0288",
+      "message": "can you help me to modify my user information?",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0289",
+      "message": "is it possible to edit my user details?",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0290",
+      "message": "I need assistance changing the user information",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0291",
+      "message": "updating detais on freemium account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0292",
+      "message": "change data on {{Account Category}} account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0293",
+      "message": "update info on gold account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0294",
+      "message": "updating {{Account Category}} account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0295",
+      "message": "editing informaqtion on platinum account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0296",
+      "message": "can you help me update the details on my user profile?",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0297",
+      "message": "editting details on {{Account Category}} account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0298",
+      "message": "modify info on platinum account",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0299",
+      "message": "I have got to edit my goddamn account, could you help me?",
+      "expected_category": "ACCOUNT",
+      "expected_intent": "edit_account",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0300",
+      "message": "would it be possible to inform of a problem with payment?",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0301",
+      "message": "I need to report a payment error, how can I do it?",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0302",
+      "message": "my card was declined, can I report problems with payments?",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0303",
+      "message": "i need assistancenotifying of a goddamn issue with payment",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0304",
+      "message": "i have to notify of issues with payments",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0305",
+      "message": "I need to report payment issues",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0306",
+      "message": "I need help informing of payment issues",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0307",
+      "message": "is it possible to report a payment error?",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0308",
+      "message": "can you help me report fucking errors with payment?",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0309",
+      "message": "I need assistance to solve a problem with payment",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0310",
+      "message": "can you help me to notify of issues with online payment?",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0311",
+      "message": "where do i report problems with online payment",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0312",
+      "message": "how to inform of a payment error?",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0313",
+      "message": "help to solve troubles with online paymnets",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0314",
+      "message": "need to report an issue with paymentr",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0315",
+      "message": "help me to inform of an error with payment",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0316",
+      "message": "I have got to report issues with online payment",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0317",
+      "message": "I want assistance notifying of an error with online payment",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0318",
+      "message": "can you help me notify of an error with payments?",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0319",
+      "message": "I have to inform of an error with online payment",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0320",
+      "message": "i dont know how i can notify of an error with online payment",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0321",
+      "message": "i need assistance informing of an issue with online payments",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0322",
+      "message": "i cannot pay i have to report goddamn payment issues",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0323",
+      "message": "need assistance reporting an issue with pyments",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0324",
+      "message": "solve payment error",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0325",
+      "message": "I need help solving errors with online paymnt",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0326",
+      "message": "assistance notifying of a trouble wigh online payment",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0327",
+      "message": "i want help to inform of errors with payments",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0328",
+      "message": "I don't know how I can notify of a problem with payments",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0329",
+      "message": "I have got to report payment problems",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0330",
+      "message": "notify of troubles with online  payments",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0331",
+      "message": "I need help to report a bloody error with payment",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0332",
+      "message": "help me notifying of an error with payment",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0333",
+      "message": "I need assistance reporting issues with online payments",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0334",
+      "message": "where to inform of a trouble with payment ?",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0335",
+      "message": "the payment failed, help notifying of problems with payments",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0336",
+      "message": "report issues with payments",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0337",
+      "message": "help regarding payment",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0338",
+      "message": "wqnna notify of an error with payments",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0339",
+      "message": "I cannot make a payment, I need to inform of issues",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0340",
+      "message": "I want to report errors with payment, can I get some help?",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0341",
+      "message": "how do I report errors with online payments ?",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0342",
+      "message": "I want assistance solving troubles with online payment",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0343",
+      "message": "I need to notify of troubles with payment",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0344",
+      "message": "my card was declined, inform of an error with payments",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0345",
+      "message": "reporting trouble with online payment",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0346",
+      "message": "I'm trying to report a problem with online payment",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0347",
+      "message": "I have to reporta trouble with payment",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0348",
+      "message": "I can't pay, notify of a trouble with online payment",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0349",
+      "message": "could uhelp me report a trouble with online payment",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0350",
+      "message": "I want assistance to inform of an error with online payment",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0351",
+      "message": "i have got to notify of issues with online payment",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0352",
+      "message": "i need assistance to inform of problems with payment",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0353",
+      "message": "help solving a goddamn error with online payments",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0354",
+      "message": "i cant make payments notify of issujes",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0355",
+      "message": "can ya help me to notify of an trouble with online payments",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0356",
+      "message": "I would like to report fucking errors with payment",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0357",
+      "message": "where can i notify of troubles with payments",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0358",
+      "message": "how to report problems with payment?",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0359",
+      "message": "where do I inform of errors with online payments?",
+      "expected_category": "PAYMENT",
+      "expected_intent": "payment_issue",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0360",
+      "message": "I don't know how I can submit some feedback",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0361",
+      "message": "I am calling to send feedback about your services",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0362",
+      "message": "I am trying to submit feedback about a product",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0363",
+      "message": "I have got to leave my feedback about a service",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0364",
+      "message": "can you help me leaving a review about a product?",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0365",
+      "message": "where to leave a comment for your services?",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0366",
+      "message": "is there an e-mail to submit a comment about your services?",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0367",
+      "message": "is there a section to send an opinion for a service",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0368",
+      "message": "want help writing an comment for your services",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0369",
+      "message": "where do i leave a review about a service",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0370",
+      "message": "help to leave an opinion for your products",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0371",
+      "message": "I need assistance sending some feedback for a product",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0372",
+      "message": "I do not know how to leave a goddamn comment about a service",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0373",
+      "message": "I am trying to leave fewedback about a service",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0374",
+      "message": "can i send my feedback about ur services",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0375",
+      "message": "I am calling to submit feedback",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0376",
+      "message": "is there an address to send a comment about a product",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0377",
+      "message": "ya have an address to submit some feednack",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0378",
+      "message": "i want help writing a comment about ur services",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0379",
+      "message": "do you have a section to leave a comment for your company?",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0380",
+      "message": "need assistance leaving a commnet for your services",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0381",
+      "message": "help me to leave an opinion about your products",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0382",
+      "message": "I have to leave a comment for a product, I need assistance",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0383",
+      "message": "could you help me to send feedback about your company?",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0384",
+      "message": "how can i leave a comment",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0385",
+      "message": "I would like to submit my feedback about a product, help me",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0386",
+      "message": "assistance submitting feedback for ur services",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0387",
+      "message": "i want help leaving feedback",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0388",
+      "message": "I do not know how to write an opinion about a product",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0389",
+      "message": "want help to send feedback about a product",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0390",
+      "message": "I don't know how I could leave a comment about your company",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0391",
+      "message": "want help to leave a review about a service",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0392",
+      "message": "is there a section to leave an opinion about a service?",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0393",
+      "message": "I want to send feedback",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0394",
+      "message": "I want to send feedback for your company, can you help me?",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0395",
+      "message": "is there a way to leave a review about ur products",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0396",
+      "message": "is there a method to send some feedback for ur products",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0397",
+      "message": "want assistance submitting my feedback for a service",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0398",
+      "message": "I want help leaving a review about a product",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0399",
+      "message": "help me sending my feedback for ur products",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0400",
+      "message": "do you have a way to submit some feedback for your services?",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0401",
+      "message": "I want to send my bloody feedback about your products",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0402",
+      "message": "need assistance leaving some feedback about your products",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0403",
+      "message": "i dont know what to do to write a review for a service",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0404",
+      "message": "I want to write a comment for your products, how do I do it?",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0405",
+      "message": "I need help leaving feedback about a service",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0406",
+      "message": "can I leave a review about your products?",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0407",
+      "message": "i try to leave an opinion for a service",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0408",
+      "message": "i need help to subvmit some feedback about ur products",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0409",
+      "message": "want assistance to submit feedback about ur products",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0410",
+      "message": "can uhelp me to leave some feedback",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0411",
+      "message": "where do I leave a review for your services?",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0412",
+      "message": "I want help to send my feedback for your products",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0413",
+      "message": "is there an e-mail to send my feedbakc for ur products",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0414",
+      "message": "can ya help me submit some feedback about ur esrvices",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0415",
+      "message": "do you have a method to send some feedback for a product ?",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0416",
+      "message": "i dont know how to send some feedback for ur services",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0417",
+      "message": "I need help to write a review for a product",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0418",
+      "message": "I do not know what to do to write a comment about a product",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0419",
+      "message": "I call to write an opinion for a service",
+      "expected_category": "FEEDBACK",
+      "expected_intent": "review",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0420",
+      "message": "assistance to check the eta of order  {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0421",
+      "message": "where can i check the bloody eta of order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0422",
+      "message": "I don't know how I could see purchase {{Order Number}} status",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0423",
+      "message": "assistance seeing the current status of purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0424",
+      "message": "what is order {{Order Number}} status",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0425",
+      "message": "i try to see the eta of order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0426",
+      "message": "tracking order",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0427",
+      "message": "I awnt assistance to locate order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0428",
+      "message": "track purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0429",
+      "message": "how can i tfack purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0430",
+      "message": "I'm trying to see the eta of purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0431",
+      "message": "i do not know how i cancheck the eta of purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0432",
+      "message": "want help to check the eta of purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0433",
+      "message": "how to see the status of order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0434",
+      "message": "i need help seeing the status of purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0435",
+      "message": "checking order {{Order Number}} stagus",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0436",
+      "message": "wana check the ETA of order {{Order Number}} will ya help me",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0437",
+      "message": "were could i locate purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0438",
+      "message": "assistance seeing the ETA of order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0439",
+      "message": "wanna locate order {{Order Number}} how can i do it",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0440",
+      "message": "help me see the eta of purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0441",
+      "message": "check current status of purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0442",
+      "message": "order {{Order Number}} current status",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0443",
+      "message": "where do i see the status of order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0444",
+      "message": "help me to check the current status of order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0445",
+      "message": "need assistance to check the status of order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0446",
+      "message": "wanna see orer {{Order Number}} current status can ya help me",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0447",
+      "message": "i try to check the ETA of the order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0448",
+      "message": "check status of order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0449",
+      "message": "purchase {{Order Number}} ststus",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0450",
+      "message": "see purchase {{Order Number}} current status",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0451",
+      "message": "i do not know how i can see order {{Order Number}} current satus",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0452",
+      "message": "I can't check the ETA of the purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0453",
+      "message": "is it possible to see purchase {{Order Number}} status?",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0454",
+      "message": "I want to locate order {{Order Number}}, can I get some help?",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0455",
+      "message": "help me see the status of purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0456",
+      "message": "how to see the current status of order {{Order Number}}?",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0457",
+      "message": "showing me estimated time of arrival of order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0458",
+      "message": "where do I track purchase {{Order Number}}?",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0459",
+      "message": "order {{Order Number}} status",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0460",
+      "message": "I want help to locate order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0461",
+      "message": "see the eta of the purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0462",
+      "message": "can you help me track order {{Order Number}}?",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0463",
+      "message": "I have to check purchase {{Order Number}} current status",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0464",
+      "message": "need heop seeing the ETA of the purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0465",
+      "message": "I can't check purchase {{Order Number}} status",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0466",
+      "message": "need to track purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0467",
+      "message": "I have to check the ETA of the purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0468",
+      "message": "I want help checking purchase {{Order Number}} status",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0469",
+      "message": "I want assistance locating purchase {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0470",
+      "message": "need assistance to check the ETA of order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0471",
+      "message": "how can I check purchase {{Order Number}} current status?",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0472",
+      "message": "what do I need to do to track order {{Order Number}}?",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0473",
+      "message": "see order {{Order Number}} fucking current status",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0474",
+      "message": "purchase {{Order Number}} status",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0475",
+      "message": "wanna chedk order {{Order Number}} status help me",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0476",
+      "message": "i want help to track purchase00123842",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0477",
+      "message": "status of order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0478",
+      "message": "status of order {{Order Number}}",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "bitext-0479",
+      "message": "need help to check order {{Order Number}} status",
+      "expected_category": "ORDER",
+      "expected_intent": "track_order",
+      "source": "Bitext (CC BY-NC-SA 4.0)"
+    }
+  ]
+}

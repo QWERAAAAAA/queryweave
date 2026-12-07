@@ -1,0 +1,1986 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>QueryWeave · 客服 Agent 控制台</title>
+<link rel="icon" type="image/svg+xml" href="/console/brand/logo.svg" />
+<style>
+  :root {
+    --bg: #f4f5f7;
+    --card: #ffffff;
+    --line: #e6e8ec;
+    --line-soft: #eef0f3;
+    --text: #1b1f24;
+    --muted: #8b919b;
+    --faint: #aab0b9;
+    --blue: #3b6ef6;
+    --blue-soft: #eef3ff;
+    --teal: #0f9b8e;
+    --teal-soft: #e8f7f5;
+    --amber: #c9781a;
+    --amber-soft: #fdf3e6;
+    --red: #d64545;
+    --green: #2f9e5f;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--text);
+    font: 13px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, select, textarea, input { font: inherit; color: inherit; }
+
+  /* ---------- top bar ---------- */
+  .topbar {
+    display: flex; align-items: center; gap: 18px; padding: 10px 18px;
+    background: var(--card); border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 650; font-size: 14.5px; letter-spacing: .2px; }
+  .brand .logo {
+    width: 24px; height: 24px; border-radius: 7px; display: block; object-fit: contain;
+    background: #fffceb; border: 1px solid var(--line-soft);
+  }
+  .brand small { color: var(--faint); font-weight: 400; font-size: 12px; }
+  .tabs { display: flex; gap: 2px; padding: 3px; background: #f2f3f6; border-radius: 9px; }
+  .tabs button {
+    border: 0; background: transparent; color: var(--muted); padding: 5px 12px; border-radius: 7px;
+    cursor: pointer; font-size: 12.5px;
+  }
+  .tabs button + button { border-left: 1px solid #e4e6ea; border-radius: 0 7px 7px 0; }
+  .tabs button.on { background: var(--card); color: var(--text); box-shadow: 0 1px 2px rgba(16,24,40,.08); }
+  .meta { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px;
+    background: #f6f7f9; border: 1px solid var(--line-soft); color: var(--muted); font-size: 11.5px;
+  }
+  .chip b { color: var(--text); font-weight: 600; font-family: var(--mono); font-size: 11.5px; }
+  .chip.ok { color: var(--green); background: #eef9f2; border-color: #d8f0e1; }
+  .chip.bad { color: var(--red); background: #fdeeee; border-color: #f6d9d9; }
+  select.sel {
+    border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 4px 8px; font-size: 12px;
+  }
+  input.sel {
+    border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 4px 8px;
+    font-size: 12px; width: 128px; font-family: var(--mono); outline: none;
+  }
+  input.sel:focus { border-color: #c9d6f8; box-shadow: 0 0 0 3px var(--blue-soft); }
+
+  /* ---------- layout ---------- */
+  main {
+    flex: 1; min-height: 0; display: grid; gap: 14px; padding: 14px 16px 16px;
+    grid-template-columns: minmax(330px, 1.05fr) minmax(300px, .95fr) minmax(330px, 1.05fr);
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+    box-shadow: 0 1px 2px rgba(16,24,40,.04);
+  }
+  .card-hd {
+    display: flex; align-items: center; gap: 10px; padding: 11px 14px;
+    border-bottom: 1px solid var(--line-soft); min-height: 44px;
+  }
+  .card-hd h2 { margin: 0; font-size: 13.5px; font-weight: 650; }
+  .card-hd .sub { color: var(--faint); font-size: 11.5px; }
+  .card-hd .right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .tag {
+    font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--faint);
+  }
+  .ghost {
+    border: 1px solid var(--line); background: #fff; color: var(--muted); border-radius: 7px;
+    padding: 3px 9px; font-size: 11.5px; cursor: pointer;
+  }
+  .ghost:hover { color: var(--blue); border-color: #c9d6f8; background: var(--blue-soft); }
+  .scroll { flex: 1; min-height: 0; overflow-y: auto; }
+
+  /* ---------- chat ---------- */
+  .chat { flex: 1; min-height: 0; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .turn-sep {
+    display: flex; align-items: center; gap: 8px; color: var(--faint); font-size: 11px; margin: 4px 0;
+  }
+  .turn-sep::after { content: ""; flex: 1; height: 1px; background: var(--line-soft); }
+  /* 左右对话：客服 Agent 在左（灰），用户在右（蓝）。 */
+  .msg { display: flex; flex-direction: column; gap: 5px; max-width: 78%; }
+  .msg.assistant { align-self: flex-start; }
+  .msg.user { align-self: flex-end; align-items: flex-end; }
+  .msg .hd {
+    display: flex; align-items: center; gap: 8px; color: var(--faint); font-size: 11px; font-family: var(--mono);
+  }
+  .msg .hd .who { color: var(--muted); font-family: inherit; font-size: 11.5px; letter-spacing: .04em; }
+  .msg .body {
+    background: #f2f3f5; border: 1px solid #e7e9ed; border-radius: 4px 12px 12px 12px;
+    padding: 10px 12px; white-space: pre-wrap; word-break: break-word; line-height: 1.62;
+  }
+  .msg.user .body {
+    background: #3b6ef6; border-color: #3b6ef6; color: #fff; border-radius: 12px 4px 12px 12px;
+  }
+  .msg.user .ilink { color: #fff; text-decoration-color: rgba(255, 255, 255, .75); }
+  .msg.assistant .body.streaming::after { content: "▍"; color: var(--blue); animation: blink 1s steps(2) infinite; }
+  .msg .body.typing { color: var(--muted); font-size: 12px; }
+  .msg.user .body.typing { color: rgba(255, 255, 255, .85); }
+  @keyframes blink { 50% { opacity: 0; } }
+  .msg .flags { display: flex; flex-wrap: wrap; gap: 6px; padding-left: 2px; }
+  .flag {
+    font-size: 10.5px; padding: 1px 7px; border-radius: 5px; border: 1px solid var(--line);
+    color: var(--muted); background: #fff;
+  }
+  .flag.good { color: var(--green); border-color: #d8f0e1; background: #eef9f2; }
+  .flag.bad { color: var(--red); border-color: #f6d9d9; background: #fdeeee; }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 0 0 2px; }
+  .ilink {
+    color: var(--blue); text-decoration: underline; cursor: pointer; text-underline-offset: 2px;
+  }
+  .ilink:hover { color: #2f5fe0; }
+  .opt {
+    border: 1px solid #cfd9f6; background: #f4f7ff; color: #2a4fb8; border-radius: 999px;
+    padding: 5px 13px; font-size: 12px; cursor: pointer; font-family: inherit;
+    transition: background .12s ease, border-color .12s ease;
+  }
+  .opt:hover:not(:disabled) { background: #e9f0ff; border-color: #b6c7f2; }
+  .opt.order { border-color: var(--line); background: #fff; color: var(--text); text-align: left; }
+  .opt.order:hover:not(:disabled) { background: #fafbfc; border-color: #d3d7e0; }
+  .opt:disabled { opacity: .45; cursor: default; }
+  .composer { border-top: 1px solid var(--line-soft); padding: 12px 14px; }
+  .composer .box {
+    display: flex; align-items: flex-end; gap: 10px; border: 1px solid var(--line);
+    border-radius: 10px; padding: 9px 10px 9px 12px; background: #fbfbfc;
+  }
+  .composer .box:focus-within { border-color: #c9d6f8; box-shadow: 0 0 0 3px var(--blue-soft); }
+  .composer textarea {
+    flex: 1; border: 0; outline: none; background: transparent; resize: none; height: 54px; line-height: 1.5;
+  }
+  .composer .send {
+    width: 30px; height: 30px; border-radius: 8px; border: 0; background: var(--blue); color: #fff;
+    cursor: pointer; display: grid; place-items: center; font-size: 13px;
+  }
+  .composer .send:disabled { background: #c3cddf; cursor: not-allowed; }
+  .composer .hint { color: var(--faint); font-size: 11px; margin-top: 7px; }
+
+  /* ---------- data pane ---------- */
+  .seg { display: flex; gap: 2px; margin-left: auto; background: #f2f3f6; border-radius: 8px; padding: 2px; }
+  .seg button {
+    border: 0; background: transparent; color: var(--muted); font-size: 11.5px; padding: 4px 9px;
+    border-radius: 6px; cursor: pointer;
+  }
+  .seg button.on { background: #fff; color: var(--text); box-shadow: 0 1px 2px rgba(16,24,40,.08); }
+  .data { padding: 12px 14px; display: flex; flex-direction: column; gap: 12px; }
+  .group { border: 1px solid var(--line-soft); border-radius: 10px; overflow: hidden; }
+  .group .gh {
+    display: flex; align-items: center; gap: 8px; padding: 7px 10px; background: #fafbfc;
+    border-bottom: 1px solid var(--line-soft); font-size: 11px; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--faint);
+  }
+  .group .gh .badge { margin-left: auto; color: var(--muted); font-family: var(--mono); text-transform: none; letter-spacing: 0; }
+  .group .gb { padding: 9px 10px; }
+  .kv { display: grid; grid-template-columns: 86px 1fr; gap: 6px 10px; margin: 0; font-size: 12px; }
+  .kv dt { color: var(--muted); }
+  .kv dd { margin: 0; font-family: var(--mono); font-size: 11.5px; word-break: break-word; }
+  .code {
+    background: #f7f8fa; border: 1px solid var(--line-soft); border-radius: 7px; padding: 8px 10px;
+    font-family: var(--mono); font-size: 11px; line-height: 1.6; white-space: pre-wrap; word-break: break-word;
+    color: #3a4149; max-height: 190px; overflow: auto;
+  }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .p {
+    font-family: var(--mono); font-size: 11px; padding: 1px 7px; border-radius: 5px;
+    background: var(--teal-soft); color: var(--teal); border: 1px solid #d5efeb;
+  }
+  .p.tool { background: var(--amber-soft); color: var(--amber); border-color: #f4e2c9; }
+  .p.dim { background: #f6f7f9; color: var(--muted); border-color: var(--line-soft); }
+  .empty { color: var(--faint); font-size: 12px; padding: 6px 2px; }
+
+  /* ---------- trace pane ---------- */
+  .graph {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 4px;
+    padding: 12px 14px; border-bottom: 1px solid var(--line-soft); background: #fcfcfd;
+  }
+  .gnode {
+    position: relative; border: 1px solid var(--line); background: #fff; border-radius: 8px;
+    padding: 5px 9px; font-family: var(--mono); font-size: 10.5px; color: var(--muted);
+    transition: all .15s; white-space: nowrap;
+  }
+  .gnode small { display: block; font-family: inherit; font-size: 9.5px; color: var(--faint); }
+  .gnode::after {
+    content: "›"; position: absolute; right: -8px; top: 50%; transform: translateY(-50%);
+    color: #cfd4dc; font-size: 13px;
+  }
+  .gnode:last-child::after { content: ""; }
+  .gnode.on { border-color: #b9caf9; color: var(--blue); background: var(--blue-soft); box-shadow: 0 0 0 3px rgba(59,110,246,.08); }
+  .gnode.done { border-color: #cfeee7; color: var(--teal); background: var(--teal-soft); }
+  .gnode.off { opacity: .45; }
+  .steps { list-style: none; margin: 0; padding: 6px 0; }
+  .step {
+    display: grid; grid-template-columns: 26px 62px 1fr auto; gap: 8px; align-items: center;
+    padding: 8px 14px; border-bottom: 1px solid #f5f6f8;
+  }
+  .step:last-child { border-bottom: 0; }
+  .step .no { font-family: var(--mono); font-size: 10.5px; color: var(--faint); text-align: right; }
+  .step .kind {
+    font-size: 10px; text-align: center; padding: 1px 0; border-radius: 4px; letter-spacing: .04em;
+    background: #f4f5f7; color: var(--muted);
+  }
+  .step.route .kind { background: var(--blue-soft); color: var(--blue); }
+  .step.tool .kind { background: var(--amber-soft); color: var(--amber); }
+  .step.retrieval .kind { background: var(--teal-soft); color: var(--teal); }
+  .step.compose .kind { background: #eef0fb; color: #5b5bd6; }
+  .step.plan .kind { background: #fdf3e6; color: #c9781a; }
+  .step.resume .kind { background: #eef0fb; color: #5b5bd6; }
+  .step.flow .kind { background: #e7f4ef; color: #2b7d5c; }
+  .overlay {
+    position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center;
+    background: rgba(20, 28, 40, .55); backdrop-filter: blur(3px);
+  }
+  .overlay.hidden { display: none; }
+  .auth-card {
+    width: 340px; padding: 22px; border-radius: 14px; background: #fff;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, .22); display: grid; gap: 10px;
+  }
+  .auth-title { font-size: 16px; font-weight: 600; }
+  .auth-sub { font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .auth-label { font-size: 12px; color: var(--muted); display: grid; gap: 4px; }
+  .auth-input {
+    width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--line);
+    border-radius: 7px; font-size: 13px; font-family: inherit; color: var(--text); background: #fff;
+  }
+  .auth-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 4px; }
+  .auth-actions .primary {
+    padding: 7px 18px; border: 0; border-radius: 7px; background: var(--blue);
+    color: #fff; cursor: pointer; font-size: 12px;
+  }
+  .auth-msg { font-size: 11.5px; color: #b45309; min-height: 16px; }
+  .step .what .detail { display: inline; }
+  .tres { display: inline-block; margin-left: 6px; }
+  .tres summary {
+    display: inline-block; cursor: pointer; font-size: 10.5px; color: var(--blue);
+    border: 1px solid #cfd9f6; border-radius: 5px; padding: 0 6px; user-select: none;
+  }
+  .tres summary::-webkit-details-marker { display: none; }
+  .tres pre {
+    margin: 6px 0 0; padding: 7px 9px; background: #f7f8fa; border: 1px solid var(--line-soft);
+    border-radius: 6px; font-family: var(--mono); font-size: 10.5px; line-height: 1.55;
+    white-space: pre-wrap; word-break: break-word; color: #3a4149; max-height: 200px; overflow: auto;
+  }
+  .step.error .kind { background: #fdeeee; color: var(--red); }
+  .step .what { min-width: 0; font-size: 12px; word-break: break-word; }
+  .step .what .name { font-family: var(--mono); font-size: 11.5px; }
+  .step .what .detail { color: var(--muted); font-size: 11px; }
+  .step .meta { font-family: var(--mono); font-size: 10.5px; color: var(--faint); text-align: right; white-space: nowrap; }
+  .replay-list { padding: 6px 0; }
+  .replay-list .item {
+    display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 9px 14px;
+    border-bottom: 1px solid #f5f6f8; cursor: pointer; align-items: center;
+  }
+  .replay-list .item:hover { background: #fafbfc; }
+  .replay-list .item .id { font-family: var(--mono); font-size: 10.5px; color: var(--blue); }
+  .replay-list .item .txt { color: var(--muted); font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .replay-list .item .when { font-family: var(--mono); font-size: 10.5px; color: var(--faint); }
+
+  /* ---------- settings drawer ---------- */
+  .drawer {
+    position: fixed; inset: 0; z-index: 40; background: rgba(16, 24, 40, .32);
+    display: grid; place-items: center; padding: 20px;
+  }
+  .drawer[hidden] { display: none; }
+  .drawer-card {
+    width: min(940px, 96vw); height: min(86vh, 880px); background: var(--card); border-radius: 16px;
+    border: 1px solid var(--line); box-shadow: 0 24px 64px rgba(16, 24, 40, .22);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .drawer-hd {
+    flex: 0 0 auto; display: flex; align-items: center; gap: 10px;
+    padding: 14px 18px; border-bottom: 1px solid var(--line-soft); background: #fff;
+  }
+  .drawer-hd h3 { margin: 0; font-size: 14px; font-weight: 650; letter-spacing: -.01em; white-space: nowrap; }
+  .drawer-hd .sub {
+    color: var(--faint); font-family: var(--mono); font-size: 11px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .drawer-hd .x {
+    flex: 0 0 auto; margin-left: 4px; border: 0; background: transparent; color: var(--muted);
+    font-size: 18px; line-height: 1; cursor: pointer; padding: 2px 6px; border-radius: 6px;
+  }
+  .drawer-hd .full {
+    flex: 0 0 auto; margin-left: auto; color: var(--blue); font-size: 12px;
+    text-decoration: none; white-space: nowrap;
+  }
+  .drawer-hd .full:hover { text-decoration: underline; }
+  .drawer-hd .x:hover { background: #f2f3f6; color: var(--text); }
+  /* min-height:0 + flex:1 is what lets the body actually scroll inside the card. */
+  .drawer-bd {
+    flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+    scrollbar-gutter: stable; padding: 16px 18px 24px;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  .sec { border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  .sec > .sh {
+    display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #fafbfc;
+    border-bottom: 1px solid var(--line-soft); border-radius: 11px 11px 0 0;
+  }
+  .sec > .sh b { color: var(--text); font-weight: 650; font-size: 12.5px; }
+  .sec > .sh span { margin-left: auto; color: var(--faint); font-size: 11px; font-family: var(--mono); }
+  .sec > .sb { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .prov {
+    border: 1px solid var(--line-soft); border-radius: 10px; padding: 12px;
+    display: flex; flex-direction: column; gap: 10px; background: #fff;
+  }
+  .prov .ph { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .prov .ph .nm { font-family: var(--mono); font-size: 12.5px; font-weight: 600; }
+  .prov .ph .lbl { color: var(--faint); font-size: 11px; }
+  .prov .ph .ok {
+    margin-left: auto; font-size: 10.5px; color: var(--green); background: #eef9f2;
+    border: 1px solid #d8f0e1; border-radius: 999px; padding: 1px 8px; white-space: nowrap;
+  }
+  .prov .ph .no {
+    margin-left: auto; font-size: 10.5px; color: var(--amber); background: var(--amber-soft);
+    border: 1px solid #f4e2c9; border-radius: 999px; padding: 1px 8px; white-space: nowrap;
+  }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .field label { font-size: 10.5px; color: var(--faint); letter-spacing: .03em; }
+  .field input, .field select {
+    border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; font-size: 12px;
+    background: #fff; outline: none; font-family: var(--mono); min-width: 0; width: 100%;
+  }
+  .field input:focus, .field select:focus { border-color: #c9d6f8; box-shadow: 0 0 0 3px var(--blue-soft); }
+  .row-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--line); background: #fff; color: var(--text); border-radius: 7px;
+    padding: 5px 12px; font-size: 12px; cursor: pointer;
+  }
+  .btn:hover { border-color: #c9d6f8; color: var(--blue); }
+  .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .btn.primary:hover { background: #2f5fe0; color: #fff; }
+  .btn.danger { color: var(--red); }
+  .btn.danger:hover { border-color: #f6d9d9; background: #fdeeee; color: var(--red); }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .hintline { font-size: 11px; color: var(--faint); }
+  .preset-head, .preset-row {
+    display: grid; grid-template-columns: 1.2fr 1.6fr .9fr auto; gap: 10px; align-items: center;
+  }
+  .preset-list { display: flex; flex-direction: column; gap: 8px; }
+  .preset-head { padding: 0 10px; font-size: 10.5px; color: var(--faint); letter-spacing: .03em; }
+  .preset-row {
+    padding: 9px 10px; border: 1px solid var(--line-soft); border-radius: 9px;
+    font-size: 11.5px; background: #fff;
+  }
+  .preset-row:hover { background: #fafbfc; }
+  .preset-row.active { border-color: #cfeee7; background: var(--teal-soft); }
+  .preset-row.active:hover { background: var(--teal-soft); }
+  .preset-row .pn { font-family: var(--mono); }
+  .preset-row .pm { font-family: var(--mono); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .preset-row .pp { font-family: var(--mono); color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .preset-row .ops { display: flex; gap: 6px; justify-content: flex-end; }
+  .adder { border: 1px dashed var(--line); border-radius: 10px; background: #fcfcfd; }
+  .adder > summary {
+    list-style: none; cursor: pointer; padding: 9px 12px; font-size: 12px; color: var(--blue);
+    border-radius: 10px; user-select: none;
+  }
+  .adder > summary::-webkit-details-marker { display: none; }
+  .adder > summary::before { content: "＋"; margin-right: 6px; }
+  .adder[open] > summary { border-bottom: 1px dashed var(--line); border-radius: 10px 10px 0 0; }
+  .adder > .prov { border: 0; border-radius: 0; padding: 12px; background: transparent; }
+  .notice {
+    font-size: 11.5px; color: var(--amber); background: var(--amber-soft);
+    border: 1px solid #f4e2c9; border-radius: 8px; padding: 8px 11px;
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .notice.good { color: var(--green); background: #eef9f2; border-color: #d8f0e1; }
+  .notice.bad { color: var(--red); background: #fdeeee; border-color: #f6d9d9; }
+  @media (max-width: 720px) {
+    .drawer { padding: 0; place-items: stretch; }
+    .drawer-card { width: 100vw; height: 100vh; border-radius: 0; border: 0; }
+    .grid2 { grid-template-columns: 1fr; }
+    .preset-head { display: none; }
+    .preset-row { grid-template-columns: 1fr; gap: 6px; }
+    .preset-row .ops { justify-content: flex-start; }
+  }
+
+  /* ---------- 两个视图：客户对话页 / QueryWeave 评测视图 ---------- */
+  /* 同一份 DOM、同一条 SSE 流，切换只改显隐与布局，不重连、不换 session。 */
+  body[data-view="chat"] .eval-only { display: none !important; }
+  body[data-view="eval"] .chat-only { display: none !important; }
+  #customer-chip { display: none; }
+  body[data-view="chat"] .msg .flags,
+  body[data-view="chat"] .eval-meta { display: none; }
+  body[data-view="chat"] main {
+    grid-template-columns: minmax(0, 880px);
+    justify-content: center;
+  }
+  body[data-view="chat"] main > section:nth-child(n+2) { display: none; }
+  body[data-view="eval"] main {
+    grid-template-columns: minmax(320px, 1fr) minmax(480px, 1.45fr);
+    /* 链路占右列约 2/3 高度：事件时间线 + 步骤详情都需要纵向空间。 */
+    grid-template-rows: minmax(220px, .82fr) minmax(0, 1.65fr);
+  }
+  body[data-view="eval"] main > section:nth-child(1) { grid-column: 1; grid-row: 1 / span 2; }
+  body[data-view="eval"] main > section:nth-child(2) { grid-column: 2; grid-row: 1; }
+  body[data-view="eval"] main > section:nth-child(3) { grid-column: 2; grid-row: 2; }
+
+  .event-log-hd {
+    font-size: 10.5px; letter-spacing: .06em; color: var(--faint);
+    padding: 9px 14px 3px; text-transform: uppercase;
+  }
+  .event-log {
+    flex: 0 1 auto; max-height: 210px; min-height: 92px;
+    overflow-y: auto; padding: 0 14px 8px;
+    display: flex; flex-direction: column; gap: 3px;
+    font-family: var(--mono); font-size: 11px;
+  }
+  .event-log .ev {
+    display: flex; gap: 8px; align-items: baseline;
+    border-bottom: 1px dashed var(--line-soft); padding: 2px 0;
+  }
+  .event-log .ev-t { color: var(--faint); white-space: nowrap; }
+  .event-log .ev-k { color: var(--blue); min-width: 84px; }
+  .event-log .ev-d { color: var(--muted); word-break: break-all; }
+  .graph { flex-shrink: 0; }
+  .graph-card.expanded {
+    position: fixed; inset: 62px 16px 16px 16px; z-index: 60;
+    box-shadow: 0 18px 60px rgba(16,24,40,.28);
+  }
+  .graph-card.expanded .event-log { max-height: 300px; }
+  .graph-card.expanded .step { padding: 10px 18px; }
+  .graph-card.expanded .step .what { font-size: 12px; }
+  .graph-card .ghost.on { color: var(--blue); border-color: var(--blue); }
+
+  @media (max-width: 1180px) {
+    main { grid-template-columns: 1fr; grid-auto-rows: minmax(320px, auto); overflow-y: auto; }
+    .card { min-height: 320px; }
+    body[data-view="eval"] main { grid-template-columns: 1fr; grid-template-rows: none; overflow-y: auto; }
+    body[data-view="eval"] main > section:nth-child(n) { grid-column: 1; grid-row: auto; }
+  }
+</style>
+</head>
+<body data-view="chat">
+<header class="topbar">
+  <div class="brand"><img class="logo" src="/console/brand/logo.svg" alt="" /><span id="brand-label">QueryWeave</span></div>
+  <nav class="tabs eval-only">
+    <button id="tab-live" class="on" type="button">实时</button>
+    <button id="tab-replay" type="button">回放</button>
+    <button id="tab-caps" type="button">能力</button>
+  </nav>
+  <div class="meta">
+    <span class="chip eval-only">轮次 <b id="chip-turn">0</b></span>
+    <span class="chip eval-only">模型调用 <b id="chip-calls">0</b></span>
+    <span class="chip eval-only">费用 <b id="chip-cost">¥0.000</b></span>
+    <label class="chip" id="customer-chip" style="gap:6px" title="演示用客户选择，实际身份以登录令牌为准">客户
+      <select id="customer" class="sel"></select>
+    </label>
+    <span class="chip" id="chip-identity">未登录</span>
+        <button class="ghost" hidden id="settings-open" type="button" title="模型与供应商配置（管理用途，保存后下一轮对话生效）">⚙ 设置</button>
+<button class="ghost" id="new-session" type="button">＋ 新建会话</button>
+    <button class="ghost" id="toggle-view" type="button">评测工作台 ›</button>
+    <button class="ghost" id="switch-user" type="button">切换用户</button>
+    <span class="chip eval-only" id="chip-health">连接中…</span>
+  </div>
+</header>
+
+<div class="drawer" id="settings" hidden>
+  <div class="drawer-card">
+    <div class="drawer-hd">
+      <h3>设置 · 模型与供应商</h3>
+      <span class="sub" id="cfg-path"></span>
+      <a class="full" href="/settings#/settings" target="_blank" rel="noreferrer" title="nanobot 原版设置页（渠道、运行时、技能等）">完整设置 ↗</a>
+      <button class="x" id="settings-close" type="button" title="关闭">×</button>
+    </div>
+    <div class="drawer-bd" id="settings-body"></div>
+  </div>
+</div>
+
+<main>
+  <!-- 对话 -->
+  <section class="card">
+    <div class="card-hd">
+      <h2 id="chat-title">对话</h2>
+      <span class="sub" id="chat-sub">实时会话</span>
+      <div class="right eval-only"><span class="tag" id="chat-trace">trace —</span></div>
+    </div>
+    <div class="chat" id="messages">
+      <div class="empty">有什么想问的，在下面跟我说就好～比如「WA10000001 我不想要了，能退吗」。</div>
+    </div>
+    <form class="composer" id="composer">
+      <div class="box">
+        <textarea id="input" placeholder="给客服 Agent 发消息…"></textarea>
+        <button class="send" id="send" type="submit" title="发送（⌘/Ctrl + Enter）">➤</button>
+      </div>
+      <div class="hint eval-only">⌘/Ctrl + Enter 发送 · 只读观测，业务写操作只经由 Agent 的工具</div>
+      <div class="hint chat-only">订单、退款、物流，还有国家补贴、活动优惠，想到什么跟我说就好～按 ⌘/Ctrl + Enter 也能发送</div>
+    </form>
+  </section>
+
+  <!-- 数据库 -->
+  <section class="card">
+    <div class="card-hd">
+      <h2>数据库</h2>
+      <nav class="seg" id="data-tabs">
+        <button class="on" data-tab="state" type="button">状态</button>
+        <button data-tab="data" type="button">业务数据</button>
+        <button data-tab="agent" type="button">坐席视图</button>
+        <button data-tab="session" type="button">会话状态</button>
+      </nav>
+    </div>
+    <div class="scroll"><div class="data" id="data-body">
+      <div class="empty">发送一条消息后，这里显示意图、决策与证据。</div>
+    </div></div>
+  </section>
+
+  <!-- 链路 -->
+  <section class="card graph-card" id="graph-card">
+    <div class="card-hd">
+      <h2>链路</h2>
+      <span class="tag" id="graph-tag">TASK GRAPH</span>
+      <div class="right">
+        <button class="ghost" id="graph-expand" type="button" title="放大链路面板（Esc 退出）">⤢ 放大</button>
+        <button class="ghost" id="reload-traces" type="button">载入审计</button>
+      </div>
+    </div>
+    <div class="graph" id="graph">
+      <div class="gnode" data-node="input">input<small>user message</small></div>
+      <div class="gnode" data-node="route">route_agent<small>intent</small></div>
+      <div class="gnode" data-node="graph">task_graph<small>deterministic</small></div>
+      <div class="gnode" data-node="tools">tools<small>业务操作</small></div>
+      <div class="gnode" data-node="retrieval">retrieval<small>hybrid + RRF</small></div>
+      <div class="gnode" data-node="compose">composer<small>1 completion</small></div>
+      <div class="gnode" data-node="reply">reply</div>
+    </div>
+    <div class="event-log-hd">本轮 SSE 事件 · 与对话同一条流</div>
+    <div class="event-log" id="event-log"><div class="empty">发送一条消息后，这里按时间记录本轮全部事件。</div></div>
+    <div class="scroll">
+      <ol class="steps" id="steps"><li class="step"><span class="no">—</span><span class="kind">idle</span><span class="what"><span class="detail">等待第一轮对话</span></span><span class="meta"></span></li></ol>
+    </div>
+  </section>
+</main>
+
+<div id="auth-overlay" class="overlay">
+  <div class="auth-card">
+    <div class="auth-title">登录后开始咨询</div>
+    <div class="auth-sub">验证一下下单手机号，我就能帮您查订单和售后记录啦～</div>
+    <label class="auth-label">手机号
+      <input id="auth-phone" class="auth-input" placeholder="下单手机号" autocomplete="tel" />
+    </label>
+    <label class="auth-label">验证码
+      <input id="auth-code" class="auth-input" placeholder="6 位验证码" autocomplete="one-time-code" />
+    </label>
+    <input id="auth-demo-filter" class="auth-input" placeholder="搜索演示账号（姓名 / 手机号 / 客户号）" autocomplete="off" />
+    <select id="auth-demo" class="auth-input" aria-label="演示账号"><option value="">选择演示账号（自动填手机号）</option></select>
+    <div class="auth-actions">
+      <button class="ghost" id="auth-challenge" type="button">获取验证码</button>
+      <button class="primary" id="auth-login" type="button">登录</button>
+    </div>
+    <div id="auth-msg" class="auth-msg"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = (sel) => document.querySelector(sel);
+  const messagesEl = $('#messages');
+  const dataBody = $('#data-body');
+  const stepsEl = $('#steps');
+  const graphEl = $('#graph');
+  const chatTraceEl = $('#chat-trace');
+  const chatTitleEl = $('#chat-title');
+  const chatSubEl = $('#chat-sub');
+
+  const view = { turn: 0, calls: 0, cost: 0, tab: 'state', mode: 'live', busy: false, t0: 0, last: null, queue: [] };
+  const eventLogEl = $('#event-log');
+  const VIEW_KEY = 'nanobot-cs.view';
+  let currentView = 'chat';
+  let deltaChars = 0;
+
+  /* ---------- 两个视图：单页切换，不重连、不换 session、不发第二次请求 ---------- */
+  function initialView() {
+    const fromUrl = new URLSearchParams(location.search).get('view');
+    if (fromUrl === 'eval' || fromUrl === 'chat') return fromUrl;
+    try { return sessionStorage.getItem(VIEW_KEY) === 'eval' ? 'eval' : 'chat'; }
+    catch (_) { return 'chat'; }
+  }
+
+  function setView(next, persist = true) {
+    currentView = next === 'eval' ? 'eval' : 'chat';
+    document.body.dataset.view = currentView;
+    $('#brand-label').textContent = 'QueryWeave';
+    $('#toggle-view').textContent = currentView === 'eval' ? '‹ 返回对话' : '评测工作台 ›';
+    chatSubEl.textContent = currentView === 'eval' ? '实时会话 · 只读观测' : '在线客服';
+    // 工作台里的「能力 / 回放」不是对话内容，切回客户视图时清掉，但不发请求。
+    if (currentView === 'chat' && view.mode !== 'live') {
+      view.mode = 'live';
+      $('#tab-live').classList.add('on');
+      $('#tab-replay').classList.remove('on');
+      $('#tab-caps').classList.remove('on');
+      clearChat();
+      messagesEl.innerHTML = '<div class="empty">有什么想问的，继续跟我说就好～</div>';
+    }
+    if (currentView === 'chat') chatTitleEl.textContent = '对话';
+    if (persist) {
+      try { sessionStorage.setItem(VIEW_KEY, currentView); } catch (_) { /* ignore */ }
+      const url = new URL(location.href);
+      if (currentView === 'eval') url.searchParams.set('view', 'eval');
+      else url.searchParams.delete('view');
+      history.replaceState(null, '', url);
+    }
+  }
+
+  /* ---------- 工作台事件时间线：旁路渲染同一条 SSE 流 ---------- */
+  function clearEventLog() {
+    deltaChars = 0;
+    eventLogEl.innerHTML = '<div class="empty">本轮尚无事件。</div>';
+  }
+
+  function logEvent(kind, payload) {
+    if (kind === 'status') return;
+    let brief;
+    if (kind === 'route') brief = `${payload.intent} · ${payload.method} · conf=${payload.confidence} · ${payload.reason || '规则路由 0 token'}`;
+    else if (kind === 'tool') brief = `${payload.name || ''} · ${payload.phase || ''}${payload.status ? ' · ' + payload.status : ''}${payload.latency_ms ? ' · ' + payload.latency_ms + 'ms' : ''}`;
+    else if (kind === 'retrieval') brief = `${payload.query || ''} → ${(payload.hits || []).length} hits`;
+    else if (kind === 'flow_start') brief = `${payload.scenario || ''} · ${payload.run_id || ''}`;
+    else if (kind === 'flow_step') brief = `${payload.no}/${payload.total} ${payload.label || ''} · ${payload.flow_status || ''}`;
+    else if (kind === 'memory_sync') brief = payload.trigger ? `写后同步 · ${payload.trigger}` : '读前校验';
+    else if (kind === 'plan') brief = `${(payload.steps || []).length} 步 · 当前 ${payload.current || 0}`;
+    else if (kind === 'resume') brief = `断点恢复 · ${payload.steps || 0} 条上下文`;
+    else if (kind === 'delta') {
+      deltaChars += (payload.text || '').length;
+      brief = `流式输出 · 累计 ${deltaChars} 字`;
+    }
+    else if (kind === 'answer') brief = '最终答案';
+    else if (kind === 'done') brief = `grounded=${payload.grounded} · cost=${JSON.stringify(payload.cost || {})}`;
+    else if (kind === 'error') brief = payload.message || '出错';
+    else brief = JSON.stringify(payload).slice(0, 120);
+    // delta 合并成一行，中间插入其它事件也不新增行，避免逐字刷屏。
+    if (kind === 'delta') {
+      const prior = [...eventLogEl.querySelectorAll('.ev[data-kind="delta"]')].pop();
+      if (prior) {
+        prior.querySelector('.ev-d').textContent = brief;
+        return;
+      }
+    }
+    const empty = eventLogEl.querySelector('.empty');
+    if (empty) empty.remove();
+    const row = document.createElement('div');
+    row.className = 'ev';
+    row.dataset.kind = kind;
+    row.innerHTML = `<span class="ev-t">${clock()}</span><span class="ev-k">${esc(kind)}</span><span class="ev-d">${esc(brief)}</span>`;
+    eventLogEl.append(row);
+    eventLogEl.scrollTop = eventLogEl.scrollHeight;
+  }
+
+  const esc = (v) => String(v ?? '').replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const clock = () => new Date().toLocaleTimeString('zh-CN', { hour12: false });
+  const took = () => view.t0 ? ((performance.now() - view.t0) / 1000).toFixed(2) + 's' : '—';
+
+  /* ---------- top chips ---------- */
+  function refreshChips() {
+    $('#chip-turn').textContent = view.turn;
+    $('#chip-calls').textContent = view.calls;
+    $('#chip-cost').textContent = '¥' + view.cost.toFixed(3);
+  }
+
+  /* ---------- chat ---------- */
+  function clearChat() {
+    messagesEl.innerHTML = '';
+  }
+
+  function turnSeparator(text) {
+    const div = document.createElement('div');
+    div.className = 'turn-sep';
+    div.textContent = text;
+    messagesEl.append(div);
+  }
+
+  function addMessage(role, text) {
+    const wrap = document.createElement('div');
+    wrap.className = 'msg ' + role;
+    const hd = document.createElement('div');
+    hd.className = 'hd';
+    hd.innerHTML = role === 'user'
+      ? `<span class="who">我</span>${clock()}`
+      : `<span class="who">QueryWeave</span>${clock()}`;
+    const body = document.createElement('div');
+    body.className = 'body';
+    renderBody(body, text);
+    const flags = document.createElement('div');
+    flags.className = 'flags';
+    wrap.append(hd, body, flags);
+    messagesEl.append(wrap);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+    return { body, flags, hd, el: wrap, raw: text || '' };
+  }
+
+  /* ---------- in-text clickable links ---------- */
+  // 对话内交互（参考淘宝客服）：模板文案用 [文字](order:…/act:…) 标记，
+  // 渲染成文字超链接，点击即作为一次选择发送——没有按钮框。
+  function renderBody(el, raw) {
+    el.innerHTML = '';
+    // 引用只在「数据库」面板展示：对话气泡不显示「依据：doc_id」行。
+    // raw 仍保留原文（trace / 审计 / 面板共用），这里只做展示层过滤。
+    const visible = (raw || '')
+      .replace(/(^|\n)[ \t]*依据：[^\n]*/g, '$1')
+      .replace(/\n{3,}/g, '\n\n')
+      .trimEnd();
+    raw = visible;
+    const re = /\[([^\]]+)\]\((order:[A-Za-z0-9]+|act:[a-z_]+(?::[A-Za-z0-9]+)?)\)/g;
+    let last = 0;
+    let match;
+    while ((match = re.exec(raw))) {
+      if (match.index > last) el.append(document.createTextNode(raw.slice(last, match.index)));
+      const link = document.createElement('a');
+      link.className = 'ilink';
+      link.textContent = match[1];
+      const id = match[2];
+      const label = match[1];
+      link.addEventListener('click', () => send(label, id));
+      el.append(link);
+      last = re.lastIndex;
+    }
+    if (last < raw.length) el.append(document.createTextNode(raw.slice(last)));
+    el.scrollTop = el.scrollHeight;
+  }
+
+  /* ---------- graph ---------- */
+  function resetGraph() {
+    graphEl.querySelectorAll('.gnode').forEach((node) => node.classList.remove('on', 'done', 'off'));
+  }
+
+  function markGraph(name, state) {
+    const node = graphEl.querySelector(`[data-node="${name}"]`);
+    if (!node) return;
+    node.classList.remove('on', 'done', 'off');
+    if (state) node.classList.add(state);
+  }
+
+  function finishGraph() {
+    graphEl.querySelectorAll('.gnode').forEach((node) => {
+      if (!node.classList.contains('on')) node.classList.add('done');
+    });
+    graphEl.querySelector('[data-node="reply"]').classList.remove('on');
+    markGraph('reply', 'done');
+  }
+
+  /* ---------- steps ---------- */
+  function clearSteps() { stepsEl.innerHTML = ''; }
+
+  function addStep(kind, name, detail, meta) {
+    const li = document.createElement('li');
+    li.className = 'step ' + kind;
+    const no = document.createElement('span');
+    no.className = 'no';
+    no.textContent = String(stepsEl.children.length + 1).padStart(2, '0');
+    const badge = document.createElement('span');
+    badge.className = 'kind';
+    badge.textContent = kind;
+    const what = document.createElement('span');
+    what.className = 'what';
+    what.innerHTML = `<span class="name">${esc(name)}</span> <span class="detail">${esc(detail || '')}</span>`;
+    const m = document.createElement('span');
+    m.className = 'meta';
+    m.textContent = meta || took();
+    li.append(no, badge, what, m);
+    stepsEl.append(li);
+    stepsEl.scrollTop = stepsEl.scrollHeight;
+    return { li, what, meta: m };
+  }
+
+  /* ---------- data pane ---------- */
+  function group(title, badge, build) {
+    const box = document.createElement('div');
+    box.className = 'group';
+    const hd = document.createElement('div');
+    hd.className = 'gh';
+    hd.innerHTML = `<span>${esc(title)}</span><span class="badge">${esc(badge || '')}</span>`;
+    const bd = document.createElement('div');
+    bd.className = 'gb';
+    build(bd);
+    box.append(hd, bd);
+    return box;
+  }
+
+  function kv(pairs) {
+    const dl = document.createElement('dl');
+    dl.className = 'kv';
+    for (const [k, v] of pairs) {
+      const dt = document.createElement('dt');
+      dt.textContent = k;
+      const dd = document.createElement('dd');
+      dd.textContent = (v === undefined || v === null || v === '') ? '—' : v;
+      dl.append(dt, dd);
+    }
+    return dl;
+  }
+
+  function code(text) {
+    const pre = document.createElement('div');
+    pre.className = 'code';
+    pre.textContent = text || '—';
+    return pre;
+  }
+
+  function pills(items, cls) {
+    const wrap = document.createElement('div');
+    wrap.className = 'pills';
+    if (!items || !items.length) {
+      wrap.innerHTML = '<span class="p dim">—</span>';
+      return wrap;
+    }
+    for (const item of items) {
+      const span = document.createElement('span');
+      span.className = 'p ' + (cls || '');
+      span.textContent = item;
+      wrap.append(span);
+    }
+    return wrap;
+  }
+
+  function renderData(result) {
+    view.last = result;
+    dataBody.innerHTML = '';
+    const tab = view.tab;
+    if (tab === 'state') {
+      dataBody.append(group('意图', result.intent || '', (bd) => {
+        bd.append(kv([
+          ['intent', result.intent],
+          ['confidence', result.confidence],
+          ['grounded', result.grounded ? 'true' : 'false'],
+          ['violations', (result.grounded_violations || []).join(', ')],
+        ]));
+      }));
+      dataBody.append(group('路由槽位', '', (bd) => bd.append(code(JSON.stringify(result.slots || {}, null, 2)))));
+      const plan = (result.decision || {}).plan || view.plan;
+      if (plan && plan.steps && plan.steps.length) {
+        dataBody.append(group('执行计划 · 规划模块', `${plan.current || 0}/${plan.total || plan.steps.length}`, (bd) => bd.append(code(
+          plan.steps.map((s, i) => `${i + 1 === plan.current ? '▶ ' : '  '}${i + 1}. ${s}`).join('\n'),
+        ))));
+      }
+      if ((result.decision || {}).resumable) {
+        dataBody.append(group('断点恢复', 'checkpoint', (bd) => bd.append(code(
+          `上一轮中断，已持久化 ${result.decision.checkpoint_steps || 0} 条上下文；下一轮将自动从检查点续跑。`,
+        ))));
+      }
+      const fd = result.decision || {};
+      if (fd.flow_run_id) {
+        const lines = [
+          `流程号：${fd.flow_run_id}`,
+          `类型：${fd.flow_kind || '—'} · 状态：${fd.flow_status || '—'}`,
+          `幂等键：${fd.idempotency_key || '—'}`,
+          ...(fd.flow_steps || []).map((s, i) => `${i + 1}. ${s.label} · ${s.status}`),
+        ];
+        dataBody.append(group('确定性流程 · 步骤可审计', fd.flow_status || '', (bd) => bd.append(code(lines.join('\n')))));
+      }
+      const summ = (result.decision || {}).summary;
+      if (summ && (summ.turns || (summ.topics || []).length)) {
+        const lines = [`本会话已进行约 ${summ.turns || 1} 轮`];
+        if ((summ.topics || []).length) lines.push(`咨询过：${summ.topics.join('、')}`);
+        if ((summ.orders || []).length) lines.push(`涉及订单：${summ.orders.join('、')}`);
+        if ((summ.actions || []).length) lines.push(`已处理：${summ.actions.join('、')}`);
+        dataBody.append(group('案件摘要 · 上下文压缩', 'long-term memory', (bd) => bd.append(code(lines.join('\n')))));
+      }
+      const snapshots = summ.order_state || {};
+      if (Object.keys(snapshots).length) {
+        const lines = Object.entries(snapshots).map(
+          ([no, snap], i) => `${i + 1}. ${no} · ${snap.status || '—'} · ${snap.refund_no || '无退款单'} · 同步于 ${snap.synced_at || '—'}`,
+        );
+        dataBody.append(group('订单状态快照 · 记忆一致性', 'DB 为准', (bd) => bd.append(code(lines.join('\n')))));
+      }
+      if (fd.scenario) {
+        dataBody.append(group('流程场景', fd.scenario, (bd) => bd.append(code(
+          `条件命中：${fd.scenario}\n订单状态：${fd.order_status || '—'}\n审批：${fd.flow_status === 'pending_approval' ? '需要' : '不需要'}`,
+        ))));
+      }
+      dataBody.append(group('决策', Object.keys(result.decision || {}).length ? 'decision' : '',
+        (bd) => bd.append(code(JSON.stringify(result.decision || {}, null, 2)))));
+    } else if (tab === 'data') {
+      dataBody.append(group('工具', `${(result.tools || []).length} call`, (bd) => bd.append(pills(result.tools, 'tool'))));
+      dataBody.append(group('证据', `${(result.evidence || []).length} docs`, (bd) => bd.append(pills(result.evidence))));
+      const hits = (result.hits || []);
+      dataBody.append(group('检索', hits.length ? `${hits.length} hits` : '', (bd) => {
+        if (!hits.length) { bd.append(code('本轮未检索（配置 A/B 或该意图无知识需求）')); return; }
+        for (const hit of hits) {
+          bd.append(code(`${hit.doc_id}  score=${(hit.score ?? 0).toFixed(4)}  v=${hit.vector_rank ?? '-'} t=${hit.text_rank ?? '-'}\n${(hit.chunk || '').slice(0, 120)}`));
+        }
+      }));
+    } else if (tab === 'agent') {
+      // P2 坐席视图：一屏看全客户信号、案件摘要、已做操作与承诺台账。
+      const d = result.decision || {};
+      const sig = d.signals || {};
+      dataBody.append(group('客户信号 · 主动接管',
+        d.suggest_human ? '建议转人工' : (sig.dissatisfied ? '情绪波动' : '平稳'),
+        (bd) => bd.append(kv([
+          ['不满情绪', sig.dissatisfied ? '是' : '否'],
+          ['重复诉求', sig.repeat ? `是（${sig.repeat_count || 0} 次）` : '否'],
+          ['建议转人工', d.suggest_human ? '是' : '否'],
+        ]))));
+      const summ = d.summary || {};
+      if (summ.turns || (summ.topics || []).length || (summ.orders || []).length || (summ.actions || []).length) {
+        const lines = [`本会话已进行约 ${summ.turns || 1} 轮`];
+        if ((summ.topics || []).length) lines.push(`咨询过：${summ.topics.join('、')}`);
+        if ((summ.orders || []).length) lines.push(`涉及订单：${summ.orders.join('、')}`);
+        if ((summ.actions || []).length) lines.push(`已处理：${summ.actions.join('、')}`);
+        dataBody.append(group('案件摘要 · 已做操作', '上下文压缩', (bd) => bd.append(code(lines.join('\n')))));
+      }
+      const tools = result.tools || [];
+      if (tools.length) {
+        // done 事件里 tools 是工具名数组（字符串），兼容完整 trace 对象形态。
+        const lines = tools.map((t, i) => typeof t === 'string'
+          ? `${i + 1}. ${t}`
+          : `${i + 1}. ${t.name} · ${t.status || 'ok'} · ${t.latency_ms ?? 0}ms`);
+        dataBody.append(group('本轮工具调用链', `${tools.length} call`, (bd) => bd.append(code(lines.join('\n')))));
+      }
+      const cms = d.commitments || [];
+      if (cms.length) {
+        const lines = cms.map((c, i) =>
+          `${i + 1}. ${c.commitment_no} [${c.kind}] ${c.text} → ${c.deadline || '无明确时限'}`);
+        dataBody.append(group('本轮承诺台账', `${cms.length} 条`, (bd) => bd.append(code(lines.join('\n')))));
+      }
+      if ((result.ticket_results || []).length) {
+        const lines = result.ticket_results.map((u, i) =>
+          `${i + 1}. ${u.ticket_no}（${u.category}）→ ${u.status}：${u.note || '无备注'}`);
+        dataBody.append(group('工单回执 · 已注入对话', `${result.ticket_results.length} 条`, (bd) => bd.append(code(lines.join('\n')))));
+      }
+      const dc = d.data_contract || {};
+      if ((dc.facts || []).length || (dc.diagnostics && Object.keys(dc.diagnostics).length)) {
+        const lines = (dc.facts || []).map((f) =>
+          `${f.source} · ${f.value} · ${f.evidence || ''}${f.conditional ? ' · 条件性' : ''}`);
+        const diag = dc.diagnostics || {};
+        lines.push(`事件去重 ${diag.duplicate_events || 0} · 未来事件 ${diag.future_events_dropped || 0} · 乱序 ${diag.out_of_order_events || 0} · 水位线 ${diag.watermark || '无'}`);
+        dataBody.append(group('数据契约 · 事实来源',
+          dc.guard_applied ? '守卫改写' : '已核验', (bd) => bd.append(code(lines.join('\n')))));
+      }
+      if (!(d.signals || d.summary || tools.length || cms.length || (dc.facts || []).length)) {
+        dataBody.append(code('本轮暂无坐席视图数据：没有工具调用、信号与承诺。'));
+      }
+    } else {
+      dataBody.append(group('会话', '', (bd) => bd.append(kv([
+        ['trace_id', result.trace_id],
+        ['session', result.session_id || 'web-console'],
+        ['answer chars', (result.answer || '').length],
+      ]))));
+      dataBody.append(group('时延 / 成本', '', (bd) => bd.append(kv([
+        ['total', (result.latency?.total_ms ?? '—') + ' ms'],
+        ['llm', (result.latency?.llm_ms ?? '—') + ' ms'],
+        ['tokens', result.cost?.total_tokens ?? '—'],
+        ['model', result.cost?.model || '—'],
+        ['cny', result.cost?.cny ?? '—'],
+      ]))));
+      if (result.error) dataBody.append(group('模型错误', 'degraded', (bd) => bd.append(code(result.error))));
+    }
+  }
+
+  /* ---------- events ---------- */
+  function onEvent(kind, payload, bubble) {
+    logEvent(kind, payload);
+    switch (kind) {
+      case 'route':
+        view.t0 = performance.now();
+        chatTraceEl.textContent = 'trace ' + (payload.trace_id || '—').slice(-10);
+        markGraph('input', 'done'); markGraph('route', 'on');
+        addStep('route', payload.intent, `method=${payload.method} conf=${payload.confidence} slots=${JSON.stringify(payload.slots || {})}`, '1 步');
+        markGraph('route', 'done'); markGraph('graph', 'on');
+        addStep('graph', payload.graph || 'task_graph', '确定性任务图', '—');
+        break;
+      case 'status':
+        // 模型生成中的持续反馈：气泡里显示"正在输入中"。
+        if (bubble.body.dataset.pending) bubble.body.textContent = payload.text || '正在输入中…';
+        break;
+      case 'tool':
+        if (payload.phase === 'start') {
+          markGraph('graph', 'done'); markGraph('tools', 'on');
+          if (bubble.body.dataset.pending) bubble.body.textContent = `正在查询：${payload.name}…`;
+          bubble.tool = addStep('tool', payload.name, '调用中…', '');
+        } else if (bubble.tool) {
+          // Agent 调用链可视化: the exact arguments and the raw tool result,
+          // expandable so the panel stays readable.
+          const argText = payload.args && Object.keys(payload.args).length
+            ? JSON.stringify(payload.args) : '';
+          bubble.tool.what.innerHTML = `<span class="name">${esc(payload.name)}</span>`
+            + ` <span class="detail">${esc(argText)} · status=${esc(payload.status)}</span>`
+            + (payload.result
+              ? ` <details class="tres"><summary>结果</summary><pre>${esc(payload.result)}</pre></details>`
+              : '');
+          bubble.tool.meta.textContent = (payload.latency_ms || 0) + 'ms';
+          markGraph('tools', 'done');
+        }
+        break;
+      case 'flow_start':
+        addStep('flow', '流程场景 · ' + (payload.scenario || ''),
+          (payload.steps || []).map((s, i) => `${i + 1}. ${s}`).join('  '), payload.run_id);
+        break;
+      case 'memory_sync':
+        addStep('flow', '记忆与数据库同步',
+          payload.orders ? `读前校验：${payload.orders.join('、')}` : `写后同步：${payload.trigger || ''} · ${payload.order_no || ''}`,
+          '一致');
+        break;
+      case 'ticket_result':
+        // P1-2 工单回写：专员结果回执注入对话，主动唤醒会话。
+        addStep('flow', '工单回执',
+          (payload.items || []).map((u) => `${u.ticket_no} → ${u.status}`).join('；'),
+          '已注入');
+        break;
+      case 'fact_guard':
+        // 输出前置守卫：条件性补偿被改写成条件化措辞。
+        addStep('flow', '事实守卫',
+          (payload.items || []).join(' / '), '已改写');
+        break;
+      case 'flow_step':
+        // 确定性流程：每一步的执行状态实时展开在链路面板。
+        markGraph('tools', 'on');
+        addStep('flow', `流程 ${payload.no}/${payload.total} · ${payload.label}`,
+          payload.detail || payload.status, `${payload.flow_status}`);
+        break;
+      case 'plan':
+        // 规划模块: the agent declared/updated its step plan via update_plan.
+        view.plan = payload;
+        addStep('plan', 'update_plan',
+          (payload.steps || []).map((s, i) => `${i + 1}. ${s}${i + 1 === payload.current ? ' ←当前' : ''}`).join('  '),
+          `${payload.current || 0}/${payload.total || (payload.steps || []).length}`);
+        break;
+      case 'resume':
+        // 断点恢复: this turn continued from a persisted checkpoint.
+        addStep('resume', '断点恢复', `从上次中断处继续，已载入 ${payload.steps || 0} 条上下文`, 'resume');
+        break;
+      case 'retrieval':
+        markGraph('retrieval', 'on');
+        addStep('retrieval', payload.query || 'search',
+          `${(payload.hits || []).length} hits → ${(payload.hits || []).join(', ') || '无命中'}`,
+          payload.category ? `cat=${payload.category}` : '');
+        markGraph('retrieval', 'done');
+        break;
+      case 'delta':
+        if (bubble.body.dataset.pending) {
+          bubble.body.textContent = '';
+          delete bubble.body.dataset.pending;
+          bubble.body.classList.remove('typing');
+        }
+        bubble.raw = (bubble.raw || '') + payload.text;
+        renderBody(bubble.body, bubble.raw);
+        bubble.body.classList.add('streaming');
+        markGraph('compose', 'on');
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+        break;
+      case 'answer':
+        bubble.raw = payload.text;
+        renderBody(bubble.body, payload.text);
+        delete bubble.body.dataset.pending;
+        bubble.body.classList.remove('streaming', 'typing');
+        bubble.flags.innerHTML = `<span class="flag ${payload.grounded ? 'good' : 'bad'}">${payload.grounded ? '有据可依' : '无据/被拒'}</span>`;
+        markGraph('compose', 'done'); markGraph('reply', 'on');
+        addStep('compose', 'answer', `${payload.text.length} 字 · grounded=${payload.grounded}`, took());
+        break;
+      case 'done': {
+        bubble.raw = payload.answer || '';
+        renderBody(bubble.body, bubble.raw);
+        delete bubble.body.dataset.pending;
+        bubble.body.classList.remove('streaming', 'typing');
+        const flags = [`<span class="flag">${esc(payload.intent)}</span>`];
+        const who = (payload.decision || {}).customer;
+        if (who) {
+          adoptCustomer(who.customer_id);
+          flags.push(`<span class="flag">客户 ${esc(who.customer_name || who.customer_id || who.phone || '')}</span>`);
+        }
+        if ((payload.decision || {}).pending_order_choice) {
+          flags.push(`<span class="flag">待确认 ${payload.decision.pending_order_choice.length} 单</span>`);
+        }
+        if ((payload.tools || []).length) flags.push(`<span class="flag">tools ${payload.tools.length}</span>`);
+        if ((payload.evidence || []).length) flags.push(`<span class="flag">evidence ${payload.evidence.length}</span>`);
+        flags.push(`<span class="flag">${payload.latency?.total_ms ?? 0}ms</span>`);
+        if (payload.error) flags.push('<span class="flag bad">模型降级</span>');
+        if ((payload.decision || {}).resumable) flags.push('<span class="flag bad">已存检查点·下轮续跑</span>');
+        if ((payload.decision || {}).plan) flags.push(`<span class="flag">计划 ${(payload.decision.plan.steps || []).length} 步</span>`);
+        bubble.flags.innerHTML = flags.join('');
+        bubble.hd.innerHTML = `<span class="who">QueryWeave</span>${clock()}<span class="eval-meta"> · ${payload.latency?.llm_ms ?? 0}ms · ${(payload.cost?.total_tokens ?? 0)} tok</span>`;
+        renderData({ ...payload, slots: view.lastSlots });
+        hydrate(payload.trace_id, { ...payload, slots: view.lastSlots });
+        markGraph('reply', 'done');
+        finishGraph();
+        view.calls += 1;
+        view.cost += Number(payload.cost?.cny || 0);
+        refreshChips();
+        chatTraceEl.textContent = 'trace ' + payload.trace_id.slice(-10);
+        break;
+      }
+      case 'error':
+        addStep('error', 'error', payload.message, '');
+        renderBody(bubble.body, '本轮失败：' + payload.message);
+        bubble.body.classList.remove('streaming');
+        break;
+    }
+  }
+
+  /* ---------- send ---------- */
+  async function hydrate(traceId, base) {
+    // The SSE stream stays lean (doc ids only); the persisted trace is the
+    // source of truth for the data pane, so read it back once per turn.
+    try {
+      const detail = await fetch('/v1/traces/' + encodeURIComponent(traceId)).then((r) => r.json());
+      const hits = (detail.retrieval || []).flatMap((item) => item.hits || []);
+      renderData({ ...base, hits, session_id: detail.session_id });
+    } catch (_) { /* observation must never break the turn */ }
+  }
+
+  async function send(text, choice = '') {
+    // 并发不再丢弃：busy 时先入待发队列，本轮结束后自动发出队首。
+    if (view.busy) {
+      if (view.queue.length < 5) {
+        view.queue.push({ text, choice });
+        $('#send').textContent = '➤ ' + view.queue.length;
+      }
+      return;
+    }
+    view.busy = true;
+    $('#send').disabled = true;
+    $('#send').textContent = '➤';
+    // 开场消息由 openCase() 添加且不计入轮次，第一轮不能再 clearChat()，
+    // 否则客户一点订单链接，问候和订单列表就被整段抹掉了。只移除占位提示。
+    if (view.turn === 0) messagesEl.querySelectorAll('.empty').forEach((el) => el.remove());
+    view.turn += 1;
+    if (currentView === 'eval') turnSeparator(`第 ${view.turn} 轮 · ${clock()}`);
+    addMessage('user', text);
+    const bubble = addMessage('assistant', '');
+    // 持续反馈：在第一个 delta / 结果到达前，显示"正在输入中"。
+    bubble.body.dataset.pending = '1';
+    bubble.body.textContent = '正在输入中…';
+    bubble.body.classList.add('streaming', 'typing');
+    clearSteps();
+    clearEventLog();
+    resetGraph();
+    markGraph('input', 'on');
+    try {
+      const response = await fetch('/v1/chat/turns/stream', {
+        method: 'POST',
+        headers: authHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify({
+          message: text,
+          session_id: sessionId,
+          customer_id: customerEl.value.trim(),
+          choice,
+          ablations: 'C',
+          // 每条消息的唯一标识：done 事件会原样回执，用于确认响应没有串台。
+          request_id: (crypto.randomUUID && crypto.randomUUID())
+            || `r_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`,
+        }),
+      });
+      if (response.status === 401) {
+        requireLogin('登录已过期，请重新验证手机号。');
+        throw new Error('未登录');
+      }
+      if (!response.ok || !response.body) throw new Error('HTTP ' + response.status);
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        // sse-starlette frames end with CRLF; normalise the whole buffer so a
+        // CR/LF split across two chunks is still collapsed correctly.
+        buffer = (buffer + decoder.decode(value, { stream: true })).replace(/\r\n/g, '\n');
+        let cut;
+        while ((cut = buffer.indexOf('\n\n')) >= 0) {
+          const frame = buffer.slice(0, cut);
+          buffer = buffer.slice(cut + 2);
+          let name = 'message';
+          let data = '';
+          for (const line of frame.split('\n')) {
+            if (line.startsWith('event:')) name = line.slice(6).trim();
+            else if (line.startsWith('data:')) data += line.slice(5).trim();
+          }
+          if (!data) continue;
+          let payload;
+          try { payload = JSON.parse(data); } catch (_) { continue; }
+          if (name === 'route') view.lastSlots = payload.slots || {};
+          onEvent(name, payload, bubble);
+        }
+      }
+    } catch (err) {
+      renderBody(bubble.body, '请求失败：' + err.message);
+      bubble.body.classList.remove('streaming');
+      addStep('error', 'request', err.message, '');
+    } finally {
+      view.busy = false;
+      $('#send').disabled = false;
+      $('#send').textContent = '➤';
+      bubble.body.classList.remove('streaming');
+      refreshChips();
+      // 本轮结束：自动发出排队中的下一条，避免用户消息被静默吞掉。
+      const next = view.queue.shift();
+      if (next) send(next.text, next.choice);
+    }
+  }
+
+  /* ---------- replay ---------- */
+  function replayItem(row) {
+    const item = document.createElement('div');
+    item.className = 'item';
+    const left = document.createElement('div');
+    left.innerHTML = `<div class="id">${esc(row.trace_id)}</div><div class="txt">${esc(row.user_input)}</div>`;
+    const right = document.createElement('div');
+    right.className = 'when';
+    right.textContent = `${esc(row.intent)} · ${row.grounded ? 'grounded' : 'ungrounded'}`;
+    item.append(left, right);
+    item.onclick = () => replayTrace(row);
+    return item;
+  }
+
+  async function replayTrace(row) {
+    const detail = await fetch('/v1/traces/' + encodeURIComponent(row.trace_id)).then((r) => r.json());
+    clearChat();
+    turnSeparator('回放 · ' + (detail.created_at || '').slice(0, 19).replace('T', ' '));
+    addMessage('user', detail.user_input || '');
+    const bubble = addMessage('assistant', detail.answer || '');
+    bubble.flags.innerHTML = `<span class="flag ${detail.grounded ? 'good' : 'bad'}">${detail.grounded ? '有据可依' : '无据/被拒'}</span>`
+      + `<span class="flag">${esc(detail.intent)}</span>`
+      + `<span class="flag">${detail.latency?.total_ms ?? 0}ms</span>`;
+    bubble.hd.innerHTML = `<span class="who">QueryWeave</span>${(detail.created_at || '').slice(11, 19)} · ${detail.cost?.total_tokens ?? 0} tok`;
+
+    clearSteps();
+    resetGraph();
+    markGraph('input', 'done');
+    addStep('route', detail.intent, `conf=${detail.confidence} · graph=${detail.graph || ''}`, '1 步');
+    markGraph('route', 'done'); markGraph('graph', 'done');
+    for (const tool of detail.tools || []) {
+      markGraph('tools', 'on');
+      const step = addStep('tool', tool.name, `${tool.args_digest || ''} · status=${tool.status}`, tool.latency_ms + 'ms');
+      if (tool.result_digest) {
+        step.what.innerHTML += ` <details class="tres"><summary>结果</summary><pre>${esc(tool.result_digest)}</pre></details>`;
+      }
+    }
+    for (const item of detail.retrieval || []) {
+      markGraph('retrieval', 'on');
+      const docs = (item.hits || []).map((hit) => hit.doc_id);
+      addStep('retrieval', item.query, `${docs.length} hits → ${docs.join(', ') || '无命中'}`, `rrf_k=${item.rrf_k}`);
+    }
+    addStep('compose', 'answer', `${(detail.answer || '').length} 字`, (detail.latency?.llm_ms ?? 0) + 'ms');
+    finishGraph();
+
+    renderData({
+      trace_id: detail.trace_id,
+      intent: detail.intent,
+      confidence: detail.confidence,
+      grounded: detail.grounded,
+      grounded_violations: [],
+      tools: (detail.tools || []).map((item) => item.name),
+      evidence: (detail.retrieval || []).flatMap((item) => (item.hits || []).map((hit) => hit.doc_id)),
+      decision: { ...(detail.decision || {}), router: (detail.decision || {}).router },
+      slots: ((detail.decision || {}).router || {}).slots || {},
+      hits: (detail.retrieval || []).flatMap((item) => item.hits || []),
+      latency: detail.latency,
+      cost: detail.cost,
+      answer: detail.answer,
+    });
+    chatTraceEl.textContent = 'trace ' + detail.trace_id.slice(-10);
+  }
+
+  async function loadTraces() {
+    clearChat();
+    turnSeparator('最近审计（点条目回放）');
+    const list = document.createElement('div');
+    list.className = 'replay-list';
+    try {
+      const data = await fetch('/v1/traces?limit=30').then((r) => r.json());
+      if (!data.traces || !data.traces.length) {
+        list.innerHTML = '<div class="empty" style="padding:10px 14px">暂无审计记录</div>';
+      } else {
+        for (const row of data.traces) list.append(replayItem(row));
+      }
+    } catch (err) {
+      list.innerHTML = `<div class="empty" style="padding:10px 14px">载入失败：${esc(err.message)}</div>`;
+    }
+    messagesEl.append(list);
+  }
+
+  /* ---------- settings drawer ---------- */
+  const settingsEl = $('#settings');
+  const settingsBody = $('#settings-body');
+  const cfgPathEl = $('#cfg-path');
+  let snap = null;
+  let modelCache = {};
+
+  async function api(method, path, body) {
+    const response = await fetch(path, {
+      method,
+      headers: body ? { 'Content-Type': 'application/json' } : undefined,
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.detail || ('HTTP ' + response.status));
+    return data;
+  }
+
+  function trim(payload) {
+    return {
+      agent: payload.agent || {},
+      presets: payload.model_presets || [],
+      order: payload.model_call_order || [],
+      orderEditable: !!payload.model_call_order_editable,
+      migratable: !!payload.model_configuration_migratable,
+      providers: payload.providers || [],
+      path: payload.config_path || '',
+    };
+  }
+
+  function sectionEl(title, badge, node) {
+    const sec = document.createElement('div');
+    sec.className = 'sec';
+    const hd = document.createElement('div');
+    hd.className = 'sh';
+    hd.innerHTML = `<b>${esc(title)}</b><span>${esc(badge || '')}</span>`;
+    const body = document.createElement('div');
+    body.className = 'sb';
+    if (node) body.append(node);
+    sec.append(hd, body);
+    return sec;
+  }
+
+  function noteBox(text, tone) {
+    const div = document.createElement('div');
+    div.className = 'notice' + (tone ? ' ' + tone : '');
+    div.textContent = text;
+    return div;
+  }
+
+  // Create-forms live behind a summary so the drawer is sections, not a wall of inputs.
+  function adder(summary, node) {
+    const box = document.createElement('details');
+    box.className = 'adder';
+    const head = document.createElement('summary');
+    head.textContent = summary;
+    box.append(head, node);
+    return box;
+  }
+
+  async function openSettings() {
+    settingsEl.hidden = false;
+    settingsBody.innerHTML = '<div class="empty">载入配置…</div>';
+    try {
+      snap = trim(await api('GET', '/v1/admin/config'));
+      renderSettings();
+    } catch (err) {
+      settingsBody.innerHTML = '';
+      settingsBody.append(noteBox('载入失败：' + err.message, 'bad'));
+    }
+  }
+
+  function renderSettings(notice) {
+    if (!snap) return;
+    cfgPathEl.textContent = snap.path;
+    settingsBody.innerHTML = '';
+
+    // 1) what the desk is actually using right now
+    const stateBody = document.createElement('dl');
+    stateBody.className = 'kv';
+    stateBody.append(...kvNodes([
+      ['模型', snap.agent.model],
+      ['供应商', snap.agent.provider],
+      ['预设', snap.agent.model_preset || 'default'],
+      ['API Key', snap.agent.has_api_key ? '已配置' : '缺失'],
+    ]));
+    const stateSec = sectionEl('当前生效', 'agents.defaults', stateBody);
+    stateSec.querySelector('.sb').append(
+      (() => { const p = document.createElement('div'); p.className = 'hintline';
+        p.textContent = '保存后下一轮对话即生效，无需重启服务；客服端每轮都会重新读取配置。'; return p; })(),
+    );
+    settingsBody.append(stateSec);
+
+    // 2) providers
+    const provSec = sectionEl('供应商', `${snap.providers.filter((p) => p.configured).length} 已配置`, null);
+    const provBody = provSec.querySelector('.sb');
+    for (const prov of snap.providers.filter((p) => p.configured)) provBody.append(providerRow(prov));
+    provBody.append(adder('新增自定义供应商', newProviderForm()));
+    settingsBody.append(provSec);
+
+    // 3) model presets
+    settingsBody.append(presetSection());
+
+    if (notice) settingsBody.prepend(noteBox(notice.text, notice.tone));
+    settingsBody.scrollTop = 0;
+  }
+
+  function kvNodes(pairs) {
+    const nodes = [];
+    for (const [k, v] of pairs) {
+      const dt = document.createElement('dt');
+      dt.textContent = k;
+      const dd = document.createElement('dd');
+      dd.textContent = (v === undefined || v === null || v === '') ? '—' : v;
+      nodes.push(dt, dd);
+    }
+    return nodes;
+  }
+
+  function providerRow(prov) {
+    const box = document.createElement('div');
+    box.className = 'prov';
+    box.innerHTML = `
+      <div class="ph">
+        <span class="nm">${esc(prov.name)}</span>
+        <span class="lbl">${esc(prov.label || '')}</span>
+        <span class="ok">已配置 · ${esc(prov.auth_type || 'api_key')}</span>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>api_base</label>
+          <input data-f="api_base" value="${esc(prov.api_base || '')}" placeholder="${esc(prov.default_api_base || '')}" /></div>
+        <div class="field"><label>api_key（留空保持不变）</label>
+          <input data-f="api_key" type="password" placeholder="${esc(prov.api_key_hint || '未设置')}" /></div>
+      </div>
+      <div class="row-actions">
+        <button class="btn primary" data-act="save" type="button">保存</button>
+        <button class="btn" data-act="test" type="button">测试连通性</button>
+        <span class="hintline" data-out></span>
+      </div>`;
+
+    const out = box.querySelector('[data-out]');
+    box.querySelector('[data-act="save"]').onclick = async () => {
+      out.textContent = '保存中…';
+      const body = {};
+      const base = box.querySelector('[data-f="api_base"]').value.trim();
+      const key = box.querySelector('[data-f="api_key"]').value.trim();
+      if (base) body.api_base = base;
+      if (key) body.api_key = key;
+      try {
+        snap = trim(await api('PUT', '/v1/admin/providers/' + encodeURIComponent(prov.name), body));
+        renderSettings({ text: `${prov.name} 已保存`, tone: 'good' });
+      } catch (err) { out.textContent = '失败：' + err.message; }
+    };
+    box.querySelector('[data-act="test"]').onclick = async () => {
+      out.textContent = '测试中…';
+      try {
+        const res = await api('POST', '/v1/admin/providers/' + encodeURIComponent(prov.name) + '/test');
+        if (res.ok) {
+          modelCache[prov.name] = res.models || [];
+          out.textContent = `连通 · ${res.model_count} 个模型可选（填在下方预设里）`;
+        } else {
+          out.textContent = `不可用（${res.status}）${res.message || ''}`;
+        }
+      } catch (err) { out.textContent = '失败：' + err.message; }
+    };
+    return box;
+  }
+
+  function newProviderForm() {
+    const box = document.createElement('div');
+    box.className = 'prov';
+    box.innerHTML = `
+      <div class="hintline">OpenAI 兼容端点：api_base 指向 /v1，api_key 留空表示该端点无需鉴权。</div>
+      <div class="grid2">
+        <div class="field"><label>名称（唯一 key）</label><input data-f="name" placeholder="my-gateway" /></div>
+        <div class="field"><label>api_base *</label><input data-f="api_base" placeholder="https://api.example.com/v1" /></div>
+      </div>
+      <div class="field"><label>api_key</label><input data-f="api_key" type="password" placeholder="sk-…" /></div>
+      <div class="row-actions">
+        <button class="btn primary" data-act="create" type="button">创建</button>
+        <span class="hintline" data-out></span>
+      </div>`;
+    const out = box.querySelector('[data-out]');
+    box.querySelector('[data-act="create"]').onclick = async () => {
+      const name = box.querySelector('[data-f="name"]').value.trim();
+      const base = box.querySelector('[data-f="api_base"]').value.trim();
+      const key = box.querySelector('[data-f="api_key"]').value.trim();
+      if (!name || !base) { out.textContent = '名称与 api_base 必填'; return; }
+      out.textContent = '创建中…';
+      try {
+        const body = { name, api_base: base };
+        if (key) body.api_key = key;
+        snap = trim(await api('POST', '/v1/admin/providers', body));
+        renderSettings({ text: `供应商 ${name} 已创建`, tone: 'good' });
+      } catch (err) { out.textContent = '失败：' + err.message; }
+    };
+    return box;
+  }
+
+  function presetSection() {
+    const sec = sectionEl('模型预设', `${snap.presets.length} 个`, null);
+    const body = sec.querySelector('.sb');
+
+    if (snap.migratable) {
+      const bar = document.createElement('div');
+      bar.className = 'notice';
+      bar.innerHTML = '<span>检测到旧版模型配置，可迁移为预设后再调整调用顺序。</span>';
+      const btn = document.createElement('button');
+      btn.className = 'btn';
+      btn.type = 'button';
+      btn.textContent = '迁移';
+      btn.style.marginLeft = '10px';
+      btn.onclick = async () => {
+        try {
+          snap = trim(await api('POST', '/v1/admin/models/migrate'));
+          renderSettings({ text: '已迁移为预设', tone: 'good' });
+        } catch (err) { renderSettings({ text: '迁移失败：' + err.message, tone: 'bad' }); }
+      };
+      bar.append(btn);
+      body.append(bar);
+    }
+
+    const editable = snap.presets.filter((p) => p.name !== 'default');
+    const list = document.createElement('div');
+    list.className = 'preset-list';
+    if (snap.presets.length) {
+      const head = document.createElement('div');
+      head.className = 'preset-head';
+      head.innerHTML = '<span>预设</span><span>模型</span><span>供应商</span><span style="text-align:right">操作</span>';
+      list.append(head);
+    }
+    for (const preset of snap.presets) {
+      const row = document.createElement('div');
+      row.className = 'preset-row' + (preset.active ? ' active' : '');
+      row.innerHTML = `
+        <span class="pn">${esc(preset.name)}${preset.active ? ' · 生效中' : ''}</span>
+        <span class="pm" title="${esc(preset.model)}">${esc(preset.model)}</span>
+        <span class="pp">${esc(preset.resolved_provider || preset.provider || '')}</span>
+        <span class="ops"></span>`;
+      const ops = row.querySelector('.ops');
+      if (!preset.active) {
+        const use = document.createElement('button');
+        use.className = 'btn';
+        use.type = 'button';
+        use.textContent = '设为默认';
+        use.onclick = async () => {
+          try {
+            const order = [preset.name, ...snap.order.filter((n) => n !== preset.name)];
+            snap = trim(await api('PUT', '/v1/admin/models/call-order', { order }));
+            renderSettings({ text: `已切换到 ${preset.name}`, tone: 'good' });
+          } catch (err) { renderSettings({ text: '切换失败：' + err.message, tone: 'bad' }); }
+        };
+        ops.append(use);
+      }
+      if (preset.name !== 'default') {
+        const del = document.createElement('button');
+        del.className = 'btn danger';
+        del.type = 'button';
+        del.textContent = '删除';
+        del.onclick = async () => {
+          try {
+            snap = trim(await api('DELETE', '/v1/admin/models/' + encodeURIComponent(preset.name)));
+            renderSettings({ text: `已删除 ${preset.name}`, tone: 'good' });
+          } catch (err) { renderSettings({ text: '删除失败：' + err.message, tone: 'bad' }); }
+        };
+        ops.append(del);
+      }
+      list.append(row);
+    }
+    if (list.childElementCount) body.append(list);
+    if (!editable.length) body.append(noteBox('当前只有 default 预设：新建一个预设即可固定「供应商 + 模型 + 参数」，再设为默认。'));
+
+    // create form
+    const form = document.createElement('div');
+    form.className = 'prov';
+    const configured = snap.providers.filter((p) => p.configured);
+    const options = configured.map((p) => `<option value="${esc(p.name)}">${esc(p.label || p.name)}</option>`).join('');
+    const cached = Object.values(modelCache).flat().slice(0, 300);
+    form.innerHTML = `
+      <div class="hintline">供应商 + 模型 = 一个可切换的配置；创建后点「设为默认」启用。</div>
+      <div class="grid2">
+        <div class="field"><label>预设名</label><input data-f="name" placeholder="gpt-4o-mini" /></div>
+        <div class="field"><label>供应商</label><select data-f="provider">${options}</select></div>
+      </div>
+      <div class="field"><label>模型 id</label>
+        <input data-f="model" list="model-options" placeholder="先点上方「测试连通性」可拉取模型清单" />
+        <datalist id="model-options">${cached.map((id) => `<option value="${esc(id)}"></option>`).join('')}</datalist>
+      </div>
+      <div class="row-actions">
+        <button class="btn primary" data-act="create" type="button">创建并查看</button>
+        <span class="hintline" data-out></span>
+      </div>`;
+    const out = form.querySelector('[data-out]');
+    form.querySelector('[data-act="create"]').onclick = async () => {
+      const name = form.querySelector('[data-f="name"]').value.trim();
+      const provider = form.querySelector('[data-f="provider"]').value;
+      const model = form.querySelector('[data-f="model"]').value.trim();
+      if (!name || !provider || !model) { out.textContent = '预设名 / 供应商 / 模型 都必填'; return; }
+      out.textContent = '创建中…';
+      try {
+        snap = trim(await api('POST', '/v1/admin/models', { name, provider, model }));
+        renderSettings({ text: `预设 ${name} 已创建（点「设为默认」启用）`, tone: 'good' });
+      } catch (err) { out.textContent = '失败：' + err.message; }
+    };
+    body.append(adder('新建预设', form));
+    return sec;
+  }
+
+  /* ---------- customer identity ---------- */
+  // Whoever is on the other side of the desk. Sent with every turn so the agent
+  // can look up their orders instead of asking for an order number each time.
+  const customerEl = $('#customer');
+  const CUSTOMER_KEY = 'nanobot-cs.customer';
+
+  // One conversation per tab: a shared session id would let two tabs (or two
+  // customers) inherit each other's last order.
+  const SESSION_KEY = 'nanobot-cs.session';
+  const TOKEN_KEY = 'nanobot-cs.token';
+  let authToken = '';
+  let currentIdentity = null;
+  try { authToken = sessionStorage.getItem(TOKEN_KEY) || ''; } catch (_) { /* private mode */ }
+
+  function authHeaders(extra = {}) {
+    return authToken
+      ? { ...extra, 'Authorization': 'Bearer ' + authToken }
+      : { ...extra };
+  }
+
+  function showIdentity(identity) {
+    const el = $('#chip-identity');
+    if (!identity) {
+      el.textContent = '未登录';
+      el.classList.remove('ok');
+      return;
+    }
+    const phone = String(identity.phone || '');
+    const masked = phone.length >= 7 ? phone.slice(0, 3) + '****' + phone.slice(-4) : phone;
+    el.textContent = `已登录 · ${masked}${identity.customer_id ? ' · ' + identity.customer_id : ''}`;
+    el.classList.add('ok');
+  }
+
+  function freshSession() {
+    // 换人必须换会话：服务端记忆按 session_id 隔离，沿用旧 id 会串到上一位客户。
+    sessionId = 'web-console-' + Math.random().toString(36).slice(2, 8);
+    try { sessionStorage.setItem(SESSION_KEY, sessionId); } catch (_) { /* ignore */ }
+  }
+
+  function requireLogin(message = '') {
+    authToken = '';
+    currentIdentity = null;
+    showIdentity(null);
+    try {
+      sessionStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(CUSTOMER_KEY);
+    } catch (_) { /* ignore */ }
+    freshSession();
+    $('#auth-overlay').classList.remove('hidden');
+    $('#auth-msg').textContent = message;
+    loadDemoAccounts();
+  }
+
+  async function switchUser() {
+    // 后端撤销令牌，前端把令牌、会话、记住的客户与界面状态一次清干净，
+    // 否则刷新后 sessionStorage 里的旧 token 会自动把人带回上一个账号。
+    try {
+      if (authToken) {
+        await fetch('/v1/auth/logout', { method: 'POST', headers: authHeaders() });
+      }
+    } catch (_) { /* 网络异常也要完成本地清理 */ }
+    authToken = '';
+    currentIdentity = null;
+    showIdentity(null);
+    try {
+      sessionStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(CUSTOMER_KEY);
+    } catch (_) { /* ignore */ }
+    freshSession();
+    view.turn = 0;
+    clearChat();
+    clearSteps();
+    clearEventLog();
+    resetGraph();
+    refreshChips();
+    customerEl.innerHTML = '';
+    $('#auth-phone').value = '';
+    $('#auth-code').value = '';
+    $('#auth-demo').value = '';
+    $('#auth-demo-filter').value = '';
+    $('#auth-overlay').classList.remove('hidden');
+    $('#auth-msg').textContent = '已退出，请用另一个手机号重新登录。';
+    loadDemoAccounts();
+  }
+
+  let demoAccounts = [];
+
+  function renderDemoAccounts(query) {
+    const select = $('#auth-demo');
+    const q = (query || '').trim().toLowerCase();
+    const keep = select.value;
+    const matches = demoAccounts.filter((account) => !q
+      || [account.customer_name, account.phone, account.customer_id]
+        .some((value) => String(value || '').toLowerCase().includes(q)));
+    select.innerHTML = '';
+    select.append(new Option(
+      `选择演示账号（共 ${demoAccounts.length} 个${q ? '，匹配 ' + matches.length + ' 个' : ''}）`, '',
+    ));
+    for (const account of matches) {
+      select.append(new Option(
+        `${account.customer_name} · ${account.phone} · ${account.customer_id} · ${account.orders} 单`
+          + (account.actionable ? ' · 有待办' : ''),
+        account.phone,
+      ));
+    }
+    if ([...select.options].some((option) => option.value === keep)) select.value = keep;
+  }
+
+  async function loadDemoAccounts() {
+    try {
+      const data = await fetch('/v1/auth/demo-accounts').then((r) => r.json());
+      demoAccounts = data.accounts || [];
+      renderDemoAccounts($('#auth-demo-filter').value);
+    } catch (_) { /* demo accounts are optional */ }
+  }
+
+  let sessionId = '';
+  try { sessionId = sessionStorage.getItem(SESSION_KEY) || ''; } catch (_) { /* private mode */ }
+  if (!sessionId) {
+    sessionId = 'web-console-' + Math.random().toString(36).slice(2, 8);
+    try { sessionStorage.setItem(SESSION_KEY, sessionId); } catch (_) { /* ignore */ }
+  }
+  try { customerEl.value = localStorage.getItem(CUSTOMER_KEY) || ''; } catch (_) { /* private mode */ }
+  customerEl.addEventListener('change', () => {
+    const picked = customerEl.value.trim();
+    try { localStorage.setItem(CUSTOMER_KEY, picked); } catch (_) { /* ignore */ }
+    // A different customer is a different case: new conversation, then let the
+    // desk load their account before anything is typed.
+    sessionId = 'web-console-' + Math.random().toString(36).slice(2, 8);
+    try { sessionStorage.setItem(SESSION_KEY, sessionId); } catch (_) { /* ignore */ }
+    clearChat();
+    clearSteps();
+    resetGraph();
+    if (picked) openCase(picked);
+  });
+
+  function adoptCustomer(customerId) {
+    if (!customerId || customerEl.value.trim()) return;
+    if (![...customerEl.options].some((opt) => opt.value === customerId)) {
+      customerEl.add(new Option(customerId, customerId));
+    }
+    customerEl.value = customerId;
+    try { localStorage.setItem(CUSTOMER_KEY, customerId); } catch (_) { /* ignore */ }
+  }
+
+  /* ---------- open the case before the customer types ---------- */
+  async function loadCustomers() {
+    try {
+      const rows = await fetch('/v1/customers', { headers: authHeaders() }).then((r) => r.json());
+      customerEl.innerHTML = '';
+      customerEl.append(new Option('选择客户…', ''));
+      for (const row of rows) {
+        customerEl.append(new Option(
+          `${row.customer_name} · ${row.phone} · ${row.orders} 单`, row.customer_id,
+        ));
+      }
+      const remembered = localStorage.getItem(CUSTOMER_KEY) || '';
+      if (remembered && [...customerEl.options].some((opt) => opt.value === remembered)) {
+        customerEl.value = remembered;
+      }
+    } catch (err) {
+      addStep('error', 'customers', err.message, '');
+    }
+  }
+
+  // Whoever is at the desk gets the account loaded first: orders, open refunds,
+  // and the two or three things that need a decision — no interrogation.
+  async function openCase(customerId) {
+    if (view.busy) return;
+    view.busy = true;
+    $('#send').disabled = true;
+    markGraph('input', 'on');
+    try {
+      const payload = await fetch('/v1/chat/open', {
+        method: 'POST',
+        headers: authHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify({ session_id: sessionId, customer_id: customerId }),
+      }).then((r) => r.json());
+      if (currentView === 'eval') turnSeparator(`新会话 · ${clock()}`);
+      const bubble = addMessage('assistant', payload.answer || '');
+      const decision = payload.decision || {};
+      const flags = ['<span class="flag">档案已载入</span>'];
+      if ((decision.attention || []).length) {
+        flags.push(`<span class="flag">${decision.attention.length} 项待处理</span>`);
+      }
+      bubble.flags.innerHTML = flags.join('');
+      bubble.hd.innerHTML = `<span class="who">QueryWeave</span>${clock()}<span class="eval-meta"> · 已读取客户档案</span>`;
+      renderData({ ...payload, slots: {} });
+      markGraph('input', 'done');
+    } catch (err) {
+      addStep('error', 'open', err.message, '');
+    } finally {
+      view.busy = false;
+      $('#send').disabled = false;
+      refreshChips();
+    }
+  }
+
+  $('#new-session').addEventListener('click', () => {
+    // 新建会话：换 session id（服务端记忆按会话隔离），重开当前客户的档案。
+    sessionId = 'web-console-' + Math.random().toString(36).slice(2, 8);
+    try { sessionStorage.setItem(SESSION_KEY, sessionId); } catch (_) { /* ignore */ }
+    view.turn = 0;
+    clearChat();
+    clearSteps();
+    resetGraph();
+    refreshChips();
+    if (customerEl.value.trim()) openCase(customerEl.value.trim());
+    else messagesEl.innerHTML = '<div class="empty">正在准备会话，稍等一下～</div>';
+  });
+
+  $('#switch-user').addEventListener('click', switchUser);
+  $('#toggle-view').addEventListener('click', () => setView(currentView === 'eval' ? 'chat' : 'eval'));
+  // 入口按钮、设置抽屉与 /v1/admin/* 是同一套能力，改动顶栏时三者必须一起保留。
+  $('#settings-open').addEventListener('click', openSettings);
+  $('#settings-close').addEventListener('click', () => { settingsEl.hidden = true; });
+  settingsEl.addEventListener('click', (event) => { if (event.target === settingsEl) settingsEl.hidden = true; });
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') settingsEl.hidden = true; });
+
+  /* ---------- wire up ---------- */
+  $('#composer').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const input = $('#input');
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    send(text);
+  });
+
+  $('#input').addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) {
+      event.preventDefault();
+      $('#composer').requestSubmit();
+    }
+  });
+
+  $('#data-tabs').addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-tab]');
+    if (!button) return;
+    view.tab = button.dataset.tab;
+    $('#data-tabs').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b === button));
+    if (view.last) renderData(view.last);
+  });
+
+  function setMode(mode) {
+    view.mode = mode;
+    $('#tab-live').classList.toggle('on', mode === 'live');
+    $('#tab-replay').classList.toggle('on', mode === 'replay');
+    $('#tab-caps').classList.toggle('on', mode === 'caps');
+    chatTitleEl.textContent = mode === 'live' ? '对话' : mode === 'caps' ? '技术能力清单' : '审计回放';
+    chatSubEl.textContent = mode === 'live' ? '实时会话' : mode === 'caps' ? '每项能力对应到代码实现' : '点条目载入某一轮';
+    if (mode === 'replay') loadTraces();
+    else if (mode === 'caps') showCaps();
+    else if (customerEl.value.trim()) openCase(customerEl.value.trim());
+    else messagesEl.innerHTML = '<div class="empty">稍等一下，我帮您把订单和售后记录找出来～</div>';
+  }
+
+  /* ---------- capability map ---------- */
+  const CAPABILITIES = [
+    ['Agent（工具调用智能体）', '模型自主决定调用哪些工具、调用几次、何时作答；运行时只执行与门禁，不再走固定分支。', 'nanobot/customer_service/agent_loop.py · run_agent()'],
+    ['Agent Loop', 'chat → tool_calls → 执行工具 → 结果回填 → 再 chat，循环直到得出答案（上限 6 步）。', 'agent_loop.py · 主循环（max_steps=6）'],
+    ['Harness（护栏）', '退款安全门禁（ContextVar，仅用户点击可解锁）、grounded 证据校验、超时与降级兜底。', 'agent/tools/customer_service.py · workflow.py · _check_grounded / _synthesise'],
+    ['长任务执行 + 断点恢复', '每执行完一步工具即把对话转录持久化（checkpoint）；模型/服务中断后，下一轮自动从检查点续跑，成功后清除。', 'customers.py · save/load/clear_checkpoint · agent_loop.py（session_id/checkpoint 参数）'],
+    ['记忆模块', '会话级记忆：客户身份、候选订单、最近 12 条对话、执行计划与检查点，跨轮次持久化在 Postgres。', 'customers.py · SessionMemory（recall / remember / append_history）'],
+    ['规划模块', 'update_plan 工具：模型显式声明多步骤计划并更新进度；「数据」面板与链路实时展示。', 'agent/tools/customer_service.py · UpdatePlanTool'],
+    ['工具调用模块', '9 个业务工具（订单 / 物流 / 退货资格 / 退款 / 工单 / 知识检索 / 规划 / 档案 / 订单列表），写操作幂等。', 'nanobot/agent/tools/customer_service.py'],
+    ['Workflow 编排', '确定性路径与 agent 路径的清晰边界：点击直达 0-token、多订单 shortlist 模板化、其余交给 agent。', 'workflow.py · _choice_turn / _shortlist_answer · tasks.py'],
+    ['Prompt 与检索增强', '结构化系统提示 + 已加载客户档案注入提示词；混合检索 pgvector + tsvector + RRF 融合。', 'agent_loop.py · SYSTEM_PROMPT/_profile_block · retrieval.py'],
+    ['效果评测与优化', '消融实验 A（纯 LLM）/ B（工具）/ C（工具+检索），grounded 违规统计，/v1/eval/groups 对比接口。', 'workflow.py · ABLATIONS · api_fast/app.py /v1/eval/groups'],
+    ['SSE 流式', 'route / tool / plan / resume / delta / flow_step / answer 事件实时推送，链路面板逐帧渲染。', 'api_fast/app.py · /v1/chat/turns/stream'],
+    ['企业知识库与 RAG', '36 篇政策 + 9 篇企业业务文档（SOP / 审批规范 / 操作手册），段落切片后向量+全文双路写入，RRF 融合召回；文档可用 ingest.py 持续接入。', 'ingest.py · retrieval.py · kb_docs/ · /v1/knowledge/stats'],
+    ['确定性流程编排', '退款/改址/建工单走预定义步骤，Agent 只能 start_flow；步骤经 SSE 逐步可见，状态落 cs_flow_runs 可审计。', 'flows.py · FLOW_DEFS · /v1/flows/{run_id}'],
+    ['工具网关 + 幂等 + 审批', '写工具白名单、退款确认门禁、幂等键；仅"已签收且金额≥5000元"的退款进入人工审批；待发货极速退款、改址、工单均无需审批。完整决策表见 /v1/flows/catalog。', 'flows.py · FLOW_CATALOG / build_steps / approve'],
+    ['用户认证', '手机号+验证码登录，令牌绑定客户身份；服务端忽略请求体里的 customer_id，防止越权查单。', 'auth.py · /v1/auth/challenge / verify / me'],
+    ['记忆与数据一致性', '业务库是唯一事实源：写操作成功后立即同步订单快照到会话记忆（写后同步），每轮开始用数据库档案订正记忆（读前校验）。', 'customers.py · sync_business_state / reconcile_memory'],
+  ];
+
+  function showCaps() {
+    clearChat();
+    turnSeparator('本项目体现的技术能力 · ' + CAPABILITIES.length + ' 项');
+    const list = document.createElement('div');
+    list.className = 'replay-list';
+    for (const [name, desc, where] of CAPABILITIES) {
+      const item = document.createElement('div');
+      item.className = 'item';
+      item.style.cursor = 'default';
+      item.innerHTML = `<div><div class="id" style="color:var(--text);font-family:inherit;font-size:12.5px">${esc(name)}</div>`
+        + `<div class="txt" style="white-space:normal">${esc(desc)}</div>`
+        + `<div class="txt" style="font-family:var(--mono);color:var(--blue)">${esc(where)}</div></div>`;
+      list.append(item);
+    }
+    messagesEl.append(list);
+  }
+
+  $('#tab-live').addEventListener('click', () => setMode('live'));
+  $('#tab-replay').addEventListener('click', () => setMode('replay'));
+  $('#tab-caps').addEventListener('click', () => setMode('caps'));
+  $('#reload-traces').addEventListener('click', () => setMode('replay'));
+
+  const graphCard = $('#graph-card');
+  const graphExpandBtn = $('#graph-expand');
+  graphExpandBtn.addEventListener('click', () => {
+    const expanded = graphCard.classList.toggle('expanded');
+    graphExpandBtn.textContent = expanded ? '⤡ 还原' : '⤢ 放大';
+    graphExpandBtn.classList.toggle('on', expanded);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && graphCard.classList.contains('expanded')) {
+      graphCard.classList.remove('expanded');
+      graphExpandBtn.textContent = '⤢ 放大';
+      graphExpandBtn.classList.remove('on');
+    }
+  });
+
+  /* ---------- 用户认证 ---------- */
+  $('#auth-demo').addEventListener('change', (event) => {
+    $('#auth-phone').value = event.target.value;
+  });
+  $('#auth-demo-filter').addEventListener('input', (event) => renderDemoAccounts(event.target.value));
+
+  $('#auth-challenge').addEventListener('click', async () => {
+    const phone = $('#auth-phone').value.trim();
+    const msg = $('#auth-msg');
+    try {
+      const data = await fetch('/v1/auth/challenge', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone }),
+      }).then((r) => r.json());
+      if (!data.ok) { msg.textContent = data.message || '获取验证码失败'; return; }
+      $('#auth-code').value = data.dev_code || '';  // 演示通道自动填入
+      msg.textContent = '验证码已生成（演示环境自动填入），5 分钟内有效。';
+    } catch (_) { msg.textContent = '网络异常，请重试'; }
+  });
+
+  $('#auth-login').addEventListener('click', async () => {
+    const phone = $('#auth-phone').value.trim();
+    const code = $('#auth-code').value.trim();
+    const msg = $('#auth-msg');
+    try {
+      const data = await fetch('/v1/auth/verify', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone, code }),
+      }).then((r) => r.json());
+      if (!data.ok) { msg.textContent = data.message || '登录失败'; return; }
+      authToken = data.token;
+      try { sessionStorage.setItem(TOKEN_KEY, authToken); } catch (_) { /* ignore */ }
+      currentIdentity = {
+        phone, customer_id: data.customer_id, customer_name: data.customer_name,
+      };
+      showIdentity(currentIdentity);
+      freshSession();
+      $('#auth-overlay').classList.add('hidden');
+      msg.textContent = '';
+      await loadCustomers();
+      if (customerEl.options.length === 2) customerEl.selectedIndex = 1;
+      if (customerEl.value.trim()) openCase(customerEl.value.trim());
+    } catch (_) { msg.textContent = '网络异常，请重试'; }
+  });
+
+  (async () => {
+    setView(initialView(), false);
+    refreshChips();
+    try {
+      const data = await fetch('/v1/health').then((r) => r.json());
+      const chip = $('#chip-health');
+      chip.textContent = data.ok ? '数据库连通' : '数据库异常';
+      chip.classList.add(data.ok ? 'ok' : 'bad');
+    } catch (_) {
+      const chip = $('#chip-health');
+      chip.textContent = 'API 不可达';
+      chip.classList.add('bad');
+    }
+    if (!authToken) { requireLogin(); return; }
+    try {
+      const response = await fetch('/v1/auth/me', { headers: authHeaders() });
+      if (!response.ok) { requireLogin('登录已过期，请重新验证手机号。'); return; }
+      currentIdentity = await response.json();
+      showIdentity(currentIdentity);
+      $('#auth-overlay').classList.add('hidden');
+      await loadCustomers();
+      if (customerEl.value.trim()) openCase(customerEl.value.trim());
+    } catch (_) {
+      requireLogin('无法验证登录状态，请重新登录。');
+    }
+  })();
+})();
+</script>
+</body>
+</html>

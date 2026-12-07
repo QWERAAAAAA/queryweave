@@ -1,0 +1,850 @@
+{
+  "version": 3,
+  "generated_at": "2026-11-13T07:12:11+00:00",
+  "sources": [
+    {
+      "name": "Tobi-Bueck/customer-support-tickets",
+      "url": "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets",
+      "use": "工单类型/队列/优先级分布、路由与分级依据"
+    },
+    {
+      "name": "Bitext Customer Support LLM Chatbot Training Dataset",
+      "url": "https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "use": "真实客服话术与意图标签、评测集"
+    },
+    {
+      "name": "Wikipedia: ITIL / ITSM / Incident management / SLA / Change management",
+      "url": "https://en.wikipedia.org/wiki/ITIL",
+      "license": "CC BY-SA 4.0",
+      "use": "公开流程规范（事件/请求/变更管理、SLA）文字依据"
+    }
+  ],
+  "derived": {
+    "ticket_rows": 1000,
+    "utterance_rows": 480,
+    "ticket_types": {
+      "Change": {
+        "count": 89,
+        "queues": {
+          "Product Support": 22,
+          "Customer Service": 16,
+          "Technical Support": 15,
+          "IT Support": 13,
+          "Service Outages and Maintenance": 9,
+          "General Inquiry": 8,
+          "Sales and Pre-Sales": 2,
+          "Billing and Payments": 2,
+          "Returns and Exchanges": 2
+        },
+        "priorities": {
+          "high": 38,
+          "medium": 29,
+          "low": 22
+        },
+        "top_tags": [
+          "Tech Support",
+          "IT",
+          "Security",
+          "Feature",
+          "Feedback",
+          "Performance"
+        ]
+      },
+      "Incident": {
+        "count": 420,
+        "queues": {
+          "Technical Support": 182,
+          "Product Support": 73,
+          "IT Support": 39,
+          "Billing and Payments": 27,
+          "Service Outages and Maintenance": 26,
+          "Customer Service": 26,
+          "Human Resources": 16,
+          "Returns and Exchanges": 15,
+          "Sales and Pre-Sales": 10,
+          "General Inquiry": 6
+        },
+        "priorities": {
+          "high": 185,
+          "medium": 173,
+          "low": 62
+        },
+        "top_tags": [
+          "Disruption",
+          "Tech Support",
+          "Performance",
+          "Outage",
+          "Network",
+          "Hardware"
+        ]
+      },
+      "Problem": {
+        "count": 203,
+        "queues": {
+          "Technical Support": 55,
+          "Product Support": 44,
+          "Customer Service": 36,
+          "IT Support": 30,
+          "Billing and Payments": 18,
+          "Service Outages and Maintenance": 5,
+          "Sales and Pre-Sales": 4,
+          "General Inquiry": 4,
+          "Returns and Exchanges": 4,
+          "Human Resources": 3
+        },
+        "priorities": {
+          "medium": 80,
+          "high": 77,
+          "low": 46
+        },
+        "top_tags": [
+          "Disruption",
+          "Tech Support",
+          "Performance",
+          "Hardware",
+          "Network",
+          "Outage"
+        ]
+      },
+      "Request": {
+        "count": 288,
+        "queues": {
+          "Customer Service": 71,
+          "Technical Support": 55,
+          "Product Support": 50,
+          "Billing and Payments": 37,
+          "IT Support": 31,
+          "Sales and Pre-Sales": 15,
+          "Returns and Exchanges": 14,
+          "Service Outages and Maintenance": 7,
+          "General Inquiry": 5,
+          "Human Resources": 3
+        },
+        "priorities": {
+          "medium": 126,
+          "low": 65,
+          "high": 97
+        },
+        "top_tags": [
+          "Documentation",
+          "Tech Support",
+          "Product",
+          "IT",
+          "Feedback",
+          "Feature"
+        ]
+      }
+    },
+    "queues": {
+      "Technical Support": 307,
+      "Product Support": 189,
+      "Customer Service": 149,
+      "IT Support": 113,
+      "Billing and Payments": 84,
+      "Service Outages and Maintenance": 47,
+      "Returns and Exchanges": 35,
+      "Sales and Pre-Sales": 31,
+      "General Inquiry": 23,
+      "Human Resources": 22
+    },
+    "priorities": {
+      "high": 397,
+      "medium": 408,
+      "low": 195
+    },
+    "intent_categories": {
+      "ORDER": 120,
+      "CANCEL": 60,
+      "REFUND": 60,
+      "ACCOUNT": 120,
+      "PAYMENT": 60,
+      "FEEDBACK": 60
+    },
+    "intents": {
+      "cancel_order": 60,
+      "check_cancellation_fee": 60,
+      "check_refund_policy": 60,
+      "create_account": 60,
+      "edit_account": 60,
+      "payment_issue": 60,
+      "review": 60,
+      "track_order": 60
+    },
+    "itil_practices": [
+      {
+        "title": "ITIL",
+        "url": "https://en.wikipedia.org/wiki/ITIL",
+        "extract": "ITIL is a framework with a set of practices for information technology (IT) activities such as IT service management (ITSM) and IT asset management (ITAM) that focus on aligning IT services with the needs of a business."
+      },
+      {
+        "title": "IT service management",
+        "url": "https://en.wikipedia.org/wiki/IT_service_management",
+        "extract": "Information technology service management (ITSM) is the set of activities performed by an organization to design, build, deliver, operate, and control IT services offered to customers."
+      },
+      {
+        "title": "Incident management",
+        "url": "https://en.wikipedia.org/wiki/Incident_management",
+        "extract": "An incident is an event that could lead to loss of, or disruption to, an organization's operations, services, or functions. Incident management (IcM) refers to the activities an organization undertakes to identify, analyze, and correct hazards to prevent future recurrence. These incidents within a structured organization are normally dealt with by either an incident response team (IRT), an incident management team (IMT), or Incident Command System (ICS). Without effective incident management, an incident can disrupt business operations, information security, IT systems, employees, customers, or other vital business functions."
+      },
+      {
+        "title": "Service-level agreement",
+        "url": "https://en.wikipedia.org/wiki/Service-level_agreement",
+        "extract": "A service-level agreement (SLA) is an agreement, typically a binding contract, between a service provider and a customer that define particular aspects of the service – such as quality of service, availability, responsibilities – as terms of contract. SLAs are commonly used in the technology industry, and often contain specific service-level objectives for defined service level indicators, such as mean time between failures, mean time to repair, mean time to recovery, network throughput, jitter, uptime, first-call resolution, and turnaround time."
+      },
+      {
+        "title": "Change management",
+        "url": "https://en.wikipedia.org/wiki/Change_management",
+        "extract": "Change management (CM) is a discipline that focuses on managing changes within an organization. Change management involves implementing approaches to prepare and support individuals, teams, and leaders in making organizational change. Change management is useful when organizations are considering major changes such as restructure, redirecting or redefining resources, updating or refining business process and systems, or introducing or updating digital technology."
+      }
+    ]
+  },
+  "routing": {
+    "quality": {
+      "queue": "Product Support",
+      "public_queue_count": 189,
+      "itil_type": "Incident",
+      "priority": "high",
+      "evidence": "Tobi-Bueck 数据集 queue=Product Support 出现 189 次"
+    },
+    "logistics": {
+      "queue": "Customer Service",
+      "public_queue_count": 149,
+      "itil_type": "Incident",
+      "priority": "medium",
+      "evidence": "Tobi-Bueck 数据集 queue=Customer Service 出现 149 次"
+    },
+    "refund": {
+      "queue": "Billing and Payments",
+      "public_queue_count": 84,
+      "itil_type": "Request",
+      "priority": "medium",
+      "evidence": "Tobi-Bueck 数据集 queue=Billing and Payments 出现 84 次"
+    },
+    "invoice": {
+      "queue": "Billing and Payments",
+      "public_queue_count": 84,
+      "itil_type": "Request",
+      "priority": "medium",
+      "evidence": "Tobi-Bueck 数据集 queue=Billing and Payments 出现 84 次"
+    },
+    "price": {
+      "queue": "Billing and Payments",
+      "public_queue_count": 84,
+      "itil_type": "Request",
+      "priority": "medium",
+      "evidence": "Tobi-Bueck 数据集 queue=Billing and Payments 出现 84 次"
+    },
+    "complaint": {
+      "queue": "Customer Service",
+      "public_queue_count": 149,
+      "itil_type": "Incident",
+      "priority": "high",
+      "evidence": "Tobi-Bueck 数据集 queue=Customer Service 出现 149 次"
+    },
+    "other": {
+      "queue": "General Inquiry",
+      "public_queue_count": 23,
+      "itil_type": "Request",
+      "priority": "medium",
+      "evidence": "Tobi-Bueck 数据集 queue=General Inquiry 出现 23 次"
+    }
+  },
+  "sla": {
+    "source": "企业《工单分级与服务 SLA》+ Wikipedia: Service-level agreement",
+    "high": {
+      "first_response": "30 分钟",
+      "resolve": "4 小时"
+    },
+    "medium": {
+      "first_response": "2 小时",
+      "resolve": "24 小时"
+    },
+    "low": {
+      "first_response": "4 小时",
+      "resolve": "3 个工作日"
+    },
+    "evidence": "公开数据 high 优先级占比 39.7%"
+  },
+  "scenarios": [
+    {
+      "scenario": "unshipped_instant_refund",
+      "kind": "refund",
+      "condition": "订单状态 paid/pending（待发货）",
+      "match": {
+        "kind": "refund",
+        "status": [
+          "paid",
+          "pending"
+        ]
+      },
+      "approval": "不需要",
+      "rationale": "货未出库，取消发货即可全额原路退回，没有退货、质检与资金风险",
+      "evidence": "公开工单类型分布：Change(89), Incident(420), Problem(203), Request(288)；高频队列：Technical Support, Product Support, Customer Service, IT Support, Billing and Payments；ITIL 事件/请求/变更管理规范；ITIL 请求履约（取消订单属标准服务请求，可自动化）",
+      "steps": [
+        {
+          "key": "verify",
+          "label": "核验订单与发货状态",
+          "tool": "query_order"
+        },
+        {
+          "key": "eligibility",
+          "label": "确认未发货可全额退",
+          "tool": "check_return_eligibility"
+        },
+        {
+          "key": "execute",
+          "label": "取消发货并极速全额退款",
+          "tool": "instant_refund",
+          "write": true
+        },
+        {
+          "key": "record",
+          "label": "归档审计",
+          "tool": "audit"
+        }
+      ],
+      "reply": "好嘞，这笔订单还没发货，我已经帮您取消并发起全额退款啦，退款单号 {refund_no}。钱会按原路退回去，不用寄回商品，也不用您再做什么～"
+    },
+    {
+      "scenario": "shipped_reject_tracking",
+      "kind": "refund",
+      "condition": "订单状态 shipped（已发货未签收）",
+      "match": {
+        "kind": "refund",
+        "status": [
+          "shipped"
+        ]
+      },
+      "approval": "不需要",
+      "rationale": "货物在途，需先拒收/拦截并由物流回传，不能在收货状态未明前退款",
+      "evidence": "公开工单类型分布：Change(89), Incident(420), Problem(203), Request(288)；高频队列：Technical Support, Product Support, Customer Service, IT Support, Billing and Payments；ITIL 事件/请求/变更管理规范",
+      "steps": [
+        {
+          "key": "verify",
+          "label": "核验物流状态",
+          "tool": "query_order"
+        },
+        {
+          "key": "policy",
+          "label": "检索拒收与拦截规则",
+          "retrieve": "已发货 拒收 拦截 退款"
+        },
+        {
+          "key": "execute",
+          "label": "登记拒收/拦截跟踪工单",
+          "tool": "create_ticket",
+          "write": true,
+          "ticket": {
+            "category": "logistics",
+            "priority": "high",
+            "summary": "已发货订单申请退款：登记拒收/拦截，物流回传后触发退款"
+          }
+        },
+        {
+          "key": "record",
+          "label": "归档审计",
+          "tool": "audit"
+        }
+      ],
+      "reply": "这笔订单已经发出，暂时没法直接退款呢。我先帮您记了一个拒收／拦截跟进单（{ticket_no}），同事会联系快递；等物流确认拒收后，退款就自动帮您发起～"
+    },
+    {
+      "scenario": "delivered_standard_refund",
+      "kind": "refund",
+      "condition": "已签收、7 日无理由期内、金额 < 5000 元",
+      "match": {
+        "kind": "refund",
+        "status": [
+          "delivered"
+        ],
+        "max_days": 7,
+        "max_amount": 499999
+      },
+      "approval": "不需要",
+      "rationale": "标准无理由退货，用户确认后即可发起退款",
+      "evidence": "公开工单类型分布：Change(89), Incident(420), Problem(203), Request(288)；高频队列：Technical Support, Product Support, Customer Service, IT Support, Billing and Payments；ITIL 事件/请求/变更管理规范",
+      "steps": [
+        {
+          "key": "verify",
+          "label": "核验订单",
+          "tool": "query_order"
+        },
+        {
+          "key": "eligibility",
+          "label": "核验退货资格",
+          "tool": "check_return_eligibility"
+        },
+        {
+          "key": "execute",
+          "label": "发起退款",
+          "tool": "create_refund",
+          "write": true
+        },
+        {
+          "key": "record",
+          "label": "归档审计",
+          "tool": "audit"
+        }
+      ],
+      "reply": "退款已经帮您办好了，单号 {refund_no}。审核通过后，钱一般 1-3 个工作日原路退回～"
+    },
+    {
+      "scenario": "delivered_large_refund",
+      "kind": "refund",
+      "condition": "已签收、7 日无理由期内、金额 ≥ 5000 元",
+      "match": {
+        "kind": "refund",
+        "status": [
+          "delivered"
+        ],
+        "max_days": 7,
+        "min_amount": 500000
+      },
+      "approval": "人工审批（售后主管/值班经理，2 小时内）",
+      "rationale": "唯一存在资金风险的场景；ITIL 变更管理要求高风险动作有授权记录",
+      "evidence": "公开工单类型分布：Change(89), Incident(420), Problem(203), Request(288)；高频队列：Technical Support, Product Support, Customer Service, IT Support, Billing and Payments；ITIL 事件/请求/变更管理规范；Wikipedia: Change management / Service-level agreement",
+      "steps": [
+        {
+          "key": "verify",
+          "label": "核验订单",
+          "tool": "query_order"
+        },
+        {
+          "key": "eligibility",
+          "label": "核验退货资格",
+          "tool": "check_return_eligibility"
+        },
+        {
+          "key": "approval",
+          "label": "人工审批（大额退款）",
+          "gate": "high_amount"
+        },
+        {
+          "key": "execute",
+          "label": "发起退款",
+          "tool": "create_refund",
+          "write": true
+        },
+        {
+          "key": "record",
+          "label": "归档审计",
+          "tool": "audit"
+        }
+      ],
+      "reply": "退款已经帮您办好了，单号 {refund_no}。审核通过后，钱一般 1-3 个工作日原路退回～"
+    },
+    {
+      "scenario": "delivered_out_of_window",
+      "kind": "refund",
+      "condition": "已签收、超过 7 天无理由期",
+      "match": {
+        "kind": "refund",
+        "status": [
+          "delivered"
+        ],
+        "min_days": 8
+      },
+      "approval": "不需要",
+      "rationale": "无理由通道已关闭，质量问题需凭证核实，按 ITIL 事件管理登记",
+      "evidence": "公开工单类型分布：Change(89), Incident(420), Problem(203), Request(288)；高频队列：Technical Support, Product Support, Customer Service, IT Support, Billing and Payments；ITIL 事件/请求/变更管理规范；Wikipedia: Incident management",
+      "steps": [
+        {
+          "key": "verify",
+          "label": "核验订单",
+          "tool": "query_order"
+        },
+        {
+          "key": "eligibility",
+          "label": "核验退货资格",
+          "tool": "check_return_eligibility"
+        },
+        {
+          "key": "execute",
+          "label": "登记质量问题核实工单",
+          "tool": "create_ticket",
+          "write": true,
+          "ticket": {
+            "category": "quality",
+            "priority": "high",
+            "summary": "超无理由退货期，需核实质量问题凭证"
+          }
+        },
+        {
+          "key": "record",
+          "label": "归档审计",
+          "tool": "audit"
+        }
+      ],
+      "reply": "这笔订单已经过了无理由退货的时间啦。我先帮您记了一个质量问题核实单（{ticket_no}），方便的话准备一下故障照片或凭证，同事 2 小时内会联系您～"
+    },
+    {
+      "scenario": "already_refunding",
+      "kind": "refund",
+      "condition": "订单状态 refunding / refunded / closed",
+      "match": {
+        "kind": "refund",
+        "status": [
+          "refunding",
+          "refunded",
+          "closed"
+        ]
+      },
+      "approval": "不需要",
+      "rationale": "已有退款记录或订单关闭，重复发起会造成重复退款",
+      "evidence": "公开工单类型分布：Change(89), Incident(420), Problem(203), Request(288)；高频队列：Technical Support, Product Support, Customer Service, IT Support, Billing and Payments；ITIL 事件/请求/变更管理规范",
+      "steps": [
+        {
+          "key": "verify",
+          "label": "核验已有退款记录",
+          "tool": "query_order"
+        }
+      ],
+      "reply": "这笔订单之前已经办过退款（或已经完成）啦，就不用再申请一次了～"
+    },
+    {
+      "scenario": "address_self_service",
+      "kind": "address_change",
+      "condition": "订单状态 paid/pending（待发货）且提供完整新地址",
+      "match": {
+        "kind": "address_change",
+        "status": [
+          "paid",
+          "pending"
+        ]
+      },
+      "approval": "不需要",
+      "rationale": "仓库未打单，自助改址即时生效，属 ITIL 标准服务请求",
+      "evidence": "公开工单类型分布：Change(89), Incident(420), Problem(203), Request(288)；高频队列：Technical Support, Product Support, Customer Service, IT Support, Billing and Payments；ITIL 事件/请求/变更管理规范",
+      "steps": [
+        {
+          "key": "verify",
+          "label": "核验订单与状态",
+          "tool": "query_order"
+        },
+        {
+          "key": "policy",
+          "label": "检索改址规则",
+          "retrieve": "修改收货地址 待发货 自助"
+        },
+        {
+          "key": "execute",
+          "label": "更新收货地址",
+          "tool": "change_address",
+          "write": true
+        },
+        {
+          "key": "record",
+          "label": "归档审计",
+          "tool": "audit"
+        }
+      ],
+      "reply": "收货地址已经帮您改好啦，不用再等谁审批～跨省产生的运费差额，以快递那边核算为准。"
+    },
+    {
+      "scenario": "address_reroute",
+      "kind": "address_change",
+      "condition": "订单状态 shipped（已发货）",
+      "match": {
+        "kind": "address_change",
+        "status": [
+          "shipped"
+        ]
+      },
+      "approval": "不需要",
+      "rationale": "包裹在途，平台无法直接改址，由承运商改派工单承接",
+      "evidence": "公开工单类型分布：Change(89), Incident(420), Problem(203), Request(288)；高频队列：Technical Support, Product Support, Customer Service, IT Support, Billing and Payments；ITIL 事件/请求/变更管理规范",
+      "steps": [
+        {
+          "key": "verify",
+          "label": "核验物流状态",
+          "tool": "query_order"
+        },
+        {
+          "key": "policy",
+          "label": "检索改址规则",
+          "retrieve": "已发货 改派 收货地址"
+        },
+        {
+          "key": "execute",
+          "label": "登记承运商改派工单",
+          "tool": "create_ticket",
+          "write": true,
+          "ticket": {
+            "category": "logistics",
+            "priority": "normal",
+            "summary": "已发货订单申请改址：联系承运商改派"
+          }
+        },
+        {
+          "key": "record",
+          "label": "归档审计",
+          "tool": "audit"
+        }
+      ],
+      "reply": "包裹已经发出，地址就没法直接改了呢。我先帮您记了一个改派单（{ticket_no}），同事 2 小时内会联系您确认新地址～"
+    },
+    {
+      "scenario": "address_unsupported",
+      "kind": "address_change",
+      "condition": "已签收 / 已完成 / 已关闭",
+      "match": {
+        "kind": "address_change",
+        "status": [
+          "delivered",
+          "refunded",
+          "refunding",
+          "closed"
+        ]
+      },
+      "approval": "不需要",
+      "rationale": "商品已交付，地址字段不再影响履约",
+      "evidence": "公开工单类型分布：Change(89), Incident(420), Problem(203), Request(288)；高频队列：Technical Support, Product Support, Customer Service, IT Support, Billing and Payments；ITIL 事件/请求/变更管理规范",
+      "steps": [
+        {
+          "key": "verify",
+          "label": "核验订单状态",
+          "tool": "query_order"
+        }
+      ],
+      "reply": "这笔订单已经签收／完成，收货地址就改不了啦。还有别的需要我帮忙的吗？"
+    },
+    {
+      "scenario": "refund_manual_review",
+      "kind": "refund",
+      "condition": "其它未知订单状态",
+      "match": {
+        "kind": "refund"
+      },
+      "approval": "不需要",
+      "rationale": "状态无法自动判定，按 ITIL 事件管理登记人工核实，不自动划款",
+      "evidence": "公开工单类型分布：Change(89), Incident(420), Problem(203), Request(288)；高频队列：Technical Support, Product Support, Customer Service, IT Support, Billing and Payments；ITIL 事件/请求/变更管理规范；Wikipedia: Incident management",
+      "steps": [
+        {
+          "key": "verify",
+          "label": "核验订单",
+          "tool": "query_order"
+        },
+        {
+          "key": "execute",
+          "label": "登记人工核实工单",
+          "tool": "create_ticket",
+          "write": true,
+          "ticket": {
+            "category": "refund",
+            "priority": "high",
+            "summary": "订单状态异常，退款请求需人工核实"
+          }
+        },
+        {
+          "key": "record",
+          "label": "归档审计",
+          "tool": "audit"
+        }
+      ],
+      "reply": "这笔订单的状态有点特殊，我没法直接判断该怎么退，先帮您记了一个人工核实单（{ticket_no}），同事 2 小时内会联系您；确认之前不会动这笔款，您放心～"
+    },
+    {
+      "scenario": "address_manual_review",
+      "kind": "address_change",
+      "condition": "其它未知订单状态",
+      "match": {
+        "kind": "address_change"
+      },
+      "approval": "不需要",
+      "rationale": "状态无法自动判定，登记人工核实",
+      "evidence": "公开工单类型分布：Change(89), Incident(420), Problem(203), Request(288)；高频队列：Technical Support, Product Support, Customer Service, IT Support, Billing and Payments；ITIL 事件/请求/变更管理规范",
+      "steps": [
+        {
+          "key": "verify",
+          "label": "核验订单",
+          "tool": "query_order"
+        },
+        {
+          "key": "execute",
+          "label": "登记人工核实工单",
+          "tool": "create_ticket",
+          "write": true,
+          "ticket": {
+            "category": "logistics",
+            "priority": "normal",
+            "summary": "订单状态异常，改址请求需人工核实"
+          }
+        },
+        {
+          "key": "record",
+          "label": "归档审计",
+          "tool": "audit"
+        }
+      ],
+      "reply": "这笔订单的状态有点特殊，改地址的方式得先核实一下，我已经帮您记了单子（{ticket_no}），同事 2 小时内会联系您～"
+    },
+    {
+      "scenario": "resend_missing_item",
+      "kind": "resend",
+      "condition": "客户反馈漏发/缺发/少发/错发（商家发货行为责任）",
+      "match": {
+        "kind": "resend",
+        "status": [
+          "paid",
+          "shipped",
+          "delivered"
+        ]
+      },
+      "approval": "不需要",
+      "rationale": "补发是商家责任履约动作，不涉及资金风险；P-RESEND 政策要求核实属实后 24 小时内补发",
+      "evidence": "公开工单类型分布：Change(89), Incident(420), Problem(203), Request(288)；高频队列：Technical Support, Product Support, Customer Service, IT Support, Billing and Payments；ITIL 事件/请求/变更管理规范；Wikipedia: Incident management（商家责任缺陷按事件管理登记）",
+      "steps": [
+        {
+          "key": "verify",
+          "label": "核验订单与签收状态",
+          "tool": "query_order"
+        },
+        {
+          "key": "policy",
+          "label": "检索漏发缺发错发处理政策",
+          "retrieve": "漏发 缺发 错发 补发 换发 商家承担"
+        },
+        {
+          "key": "execute",
+          "label": "登记补发工单",
+          "tool": "create_ticket",
+          "write": true,
+          "ticket": {
+            "category": "quality",
+            "priority": "high",
+            "summary": "客户反馈漏发/缺发/错发：核实后 24 小时内补发，运费商家承担"
+          }
+        },
+        {
+          "key": "record",
+          "label": "归档审计",
+          "tool": "audit"
+        }
+      ],
+      "reply": "漏发／缺发／错发是我们的责任，已经帮您登记补发啦（工单号 {ticket_no}）。核实属实后 24 小时内安排补发，补发运费我们承担，不用您操作什么～"
+    },
+    {
+      "scenario": "ticket",
+      "kind": "ticket",
+      "condition": "任何需要人工介入的问题",
+      "match": {
+        "kind": "ticket",
+        "status": []
+      },
+      "approval": "不需要",
+      "rationale": "工单只是记录与分派，不涉及资金或履约状态变更",
+      "evidence": "公开工单类型分布：Change(89), Incident(420), Problem(203), Request(288)；高频队列：Technical Support, Product Support, Customer Service, IT Support, Billing and Payments；ITIL 事件/请求/变更管理规范",
+      "steps": [
+        {
+          "key": "verify",
+          "label": "核验订单",
+          "tool": "query_order"
+        },
+        {
+          "key": "classify",
+          "label": "按公开数据路由与 SLA 分级",
+          "tool": "classify_ticket"
+        },
+        {
+          "key": "execute",
+          "label": "创建工单",
+          "tool": "create_ticket",
+          "write": true,
+          "ticket": {
+            "category": "",
+            "priority": "",
+            "summary": ""
+          }
+        },
+        {
+          "key": "record",
+          "label": "归档审计",
+          "tool": "audit"
+        }
+      ],
+      "reply": "已经帮您记好啦，工单号 {ticket_no}，同事会在 2 小时内联系您～"
+    }
+  ],
+  "messages": {
+    "pending_approval": "这笔退款金额比较大（≥{threshold_yuan} 元），我帮您提交给专员复核啦（单号 {run_id}）。复核通过后会自动接着办，您也可以随时让我取消～",
+    "cancelled": "已经帮您停下来啦（单号 {run_id}），后面的步骤不会再继续。",
+    "failed": "办到第 {step_no} 步时出了点状况：{reason}。您再说一下需求，或者我帮您转人工～",
+    "running": "正在帮您办理中（单号 {run_id}），稍等一下～",
+    "done_generic": "已经帮您办好了～",
+    "refund_generic": "退款已经帮您办好了，单号 {refund_no}。审核通过后，钱一般 1-3 个工作日原路退回～",
+    "ticket_generic": "已经帮您记好啦，工单号 {ticket_no}，同事会在 2 小时内联系您～",
+    "unmatched": "这种情况我这边还没把握直接办，已经帮您记了一个人工核实单，不会先动您的订单或款项～"
+  },
+  "business_rules": {
+    "return_window_days": 7,
+    "quality_window_days": 15,
+    "approval_amount_cents": 500000,
+    "ship_promise_hours": 48,
+    "stuck_hours": 72,
+    "lost_hours": 168,
+    "future_tolerance_hours": 2,
+    "eta_days": 3,
+    "source": "售后 SOP / 物流延迟政策 / 质量问题受理期 / 大额退款资金风控；窗口、金额与物流阈值与 scenarios 条件同源"
+  },
+  "fast_paths": [
+    {
+      "id": "unshipped_instant_refund",
+      "kind": "refund",
+      "status": [
+        "paid",
+        "pending"
+      ],
+      "message_any": [
+        "帮我退款",
+        "我要退款",
+        "申请退款",
+        "退钱",
+        "不想要了",
+        "不要了",
+        "取消订单",
+        "帮我取消",
+        "办理退款"
+      ],
+      "message_none": [
+        "不退",
+        "先不退",
+        "不用退",
+        "算了",
+        "取消退款",
+        "能退吗",
+        "能退款吗",
+        "可以退吗",
+        "退款多久",
+        "退款要多久",
+        "怎么退款",
+        "怎么退",
+        "问一下",
+        "咨询",
+        "是不是",
+        "会不会",
+        "暂时不退",
+        "再想想",
+        "不考虑"
+      ]
+    }
+  ],
+  "state_machine": {
+    "source": "Wikipedia: ITIL / Incident management / Change management",
+    "states": [
+      "新建",
+      "分派",
+      "处理中",
+      "待审批",
+      "已解决",
+      "已关闭"
+    ],
+    "transitions": [
+      "新建→分派",
+      "分派→处理中",
+      "处理中→待审批",
+      "待审批→处理中",
+      "处理中→已解决",
+      "已解决→已关闭"
+    ]
+  }
+}
