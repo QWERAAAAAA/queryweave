@@ -206,8 +206,6 @@ cp .env.example .env
 python -m queryweave.api_fast
 ```
 
-默认地址：<http://127.0.0.1:8791>
-
 - `POST /v1/chat/turns`：同步对话
 - `POST /v1/chat/turns/stream`：SSE 流式对话
 - `GET /v1/eval/bad-cases`：已确认的回归金标集
