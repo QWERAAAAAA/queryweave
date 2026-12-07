@@ -24,9 +24,7 @@
 - 政策问答用 RAG 提供证据，回答必须引用 doc_id；
 - 通过 Golden Set、LLM-as-a-Judge、检索评测与 Bad Case 回流持续迭代。
 
-项目基于 [HKUDS/nanobot](https://github.com/HKUDS/nanobot) 开源 Agent 框架学习并二次开发：复用了其 AgentLoop 的工具调用思想、Tool schema 抽象与多 Provider LLM 接入，业务层（编排、工具、流程引擎、状态机、评测）为本仓库独立实现。
-
-延伸阅读：[顶层设计](docs/DESIGN.md) · [工程笔记](docs/ENGINEERING_NOTES.md)
+项目基于 [HKUDS/nanobot](https://github.com/HKUDS/nanobot) 开源 Agent 框架学习并二次开发：学习并复用了其 AgentLoop 的工具调用思想、Tool schema 抽象与多 Provider LLM 接入，业务层（编排、工具、流程引擎、状态机、评测）为本仓库独立实现。
 
 ---
 
