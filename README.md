@@ -2,7 +2,9 @@
 
 # QueryWeave：电商售后客服 Agent 系统
 
-**Agentic Workflow × Context Engineering × RAG × Agent 评测 —— 一个把模型自由度关进可审计、可恢复、可回归边界里的售后智能体系统。**
+**Agentic Workflow | Context Engineering | RAG | Agent 评测** 
+
+**一个把模型自由度关进可审计、可恢复、可回归边界里的售后智能体系统。**
 
 [快速开始](#-快速开始) • [功能演示](#-功能演示) • [项目亮点](#-项目亮点) • [系统架构](#-系统架构) • [技术栈](#-技术栈) • [Agent 评测](#-agent-评测) • [项目结构](#-项目结构) • [能力边界](#-能力边界)
 
