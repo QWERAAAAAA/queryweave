@@ -80,7 +80,6 @@
 | `delta` / `answer` | 流式输出与最终答案 | 累计 189 字 |
 | `done` | 收尾与成本结算 | `grounded=true`，5580 tokens / ¥0.011 |
 
-![评测工作台](assets/04-eval-workbench.png)
 
 ![SSE 事件流细节](assets/05-observability-sse.png)
 
