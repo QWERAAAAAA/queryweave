@@ -70,7 +70,7 @@
 
 ### 7. 可观测性：评测工作台与审计回放
 
-一次对话的 SSE 事件（`route → memory_sync → tool → delta → answer → done`）与全部决策数据都在工作台内可查；「数据库 / 链路」之间的分隔条可拖动调节高度，双击恢复默认。
+一次对话的 SSE 事件（`route → memory_sync → tool → delta → answer → done`）与全部决策数据都在工作台内可查。
 
 | 数据库视图 | 内容 |
 |---|---|
