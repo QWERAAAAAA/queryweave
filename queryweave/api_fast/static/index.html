@@ -76,8 +76,22 @@
   .card {
     background: var(--card); border: 1px solid var(--line); border-radius: 12px;
     display: flex; flex-direction: column; min-height: 0; overflow: hidden;
-    box-shadow: 0 1px 2px rgba(16,24,40,.04);
+    box-shadow: 0 1px 2px rgba(16,24,40,.04); position: relative;
   }
+  /* 数据库 / 链路之间的水平分隔条：拖动改变两栏高度。 */
+  .row-resizer {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 11px;
+    cursor: row-resize; z-index: 6; display: flex; align-items: center;
+    justify-content: center; touch-action: none; background: transparent;
+  }
+  .row-resizer::before {
+    content: ""; width: 46px; height: 3px; border-radius: 2px;
+    background: var(--line); transition: background .15s, width .15s;
+  }
+  .row-resizer:hover::before, .row-resizer.dragging::before {
+    background: var(--blue); width: 64px;
+  }
+  body[data-view="chat"] .row-resizer { display: none; }
   .card-hd {
     display: flex; align-items: center; gap: 10px; padding: 11px 14px;
     border-bottom: 1px solid var(--line-soft); min-height: 44px;
@@ -511,7 +525,7 @@
   </section>
 
   <!-- 数据库 -->
-  <section class="card">
+  <section class="card" id="db-card">
     <div class="card-hd">
       <h2>数据库</h2>
       <nav class="seg" id="data-tabs">
@@ -524,6 +538,8 @@
     <div class="scroll"><div class="data" id="data-body">
       <div class="empty">发送一条消息后，这里显示意图、决策与证据。</div>
     </div></div>
+    <div class="row-resizer eval-only" id="row-resizer" role="separator"
+         aria-orientation="horizontal" title="拖动调节数据库与链路高度，双击恢复默认"></div>
   </section>
 
   <!-- 链路 -->
@@ -583,11 +599,86 @@
   const chatTraceEl = $('#chat-trace');
   const chatTitleEl = $('#chat-title');
   const chatSubEl = $('#chat-sub');
+  const mainEl = document.querySelector('main');
+  const dbCardEl = $('#db-card');
+  const rowResizerEl = $('#row-resizer');
+  const ROW_HEIGHT_KEY = 'nanobot-cs.eval.rows';
 
   const view = { turn: 0, calls: 0, cost: 0, tab: 'state', mode: 'live', busy: false, t0: 0, last: null, queue: [] };
   const eventLogEl = $('#event-log');
   const VIEW_KEY = 'nanobot-cs.view';
   let currentView = 'chat';
+
+  /* ---------- 评测视图：拖动分隔条调节「数据库 / 链路」高度 ---------- */
+  const EVAL_ROW_MIN = 150;      // 数据库面板最小高度
+  const EVAL_ROW_RESERVE = 220;  // 链路面板保留的最小高度
+
+  function readSavedRowHeight() {
+    try {
+      const value = Number(localStorage.getItem(ROW_HEIGHT_KEY));
+      return Number.isFinite(value) && value > 0 ? value : 0;
+    } catch (_) { return 0; }
+  }
+
+  function applyEvalRows() {
+    if (!mainEl) return;
+    if (currentView !== 'eval') {
+      mainEl.style.gridTemplateRows = '';
+      return;
+    }
+    const saved = readSavedRowHeight();
+    if (!saved) {
+      mainEl.style.gridTemplateRows = '';
+      return;
+    }
+    const maxHeight = Math.max(
+      EVAL_ROW_MIN,
+      mainEl.getBoundingClientRect().height - EVAL_ROW_RESERVE,
+    );
+    const height = Math.min(saved, maxHeight);
+    mainEl.style.gridTemplateRows = `${Math.round(height)}px minmax(0, 1fr)`;
+  }
+
+  function saveRowHeight(height) {
+    try { localStorage.setItem(ROW_HEIGHT_KEY, String(Math.round(height))); } catch (_) { /* private mode */ }
+  }
+
+  let rowDrag = null;
+  if (rowResizerEl && dbCardEl && mainEl) {
+    rowResizerEl.addEventListener('pointerdown', (event) => {
+      if (currentView !== 'eval') return;
+      rowDrag = { y: event.clientY, height: dbCardEl.getBoundingClientRect().height };
+      rowResizerEl.classList.add('dragging');
+      rowResizerEl.setPointerCapture(event.pointerId);
+      event.preventDefault();
+    });
+    rowResizerEl.addEventListener('pointermove', (event) => {
+      if (!rowDrag) return;
+      const maxHeight = Math.max(
+        EVAL_ROW_MIN,
+        mainEl.getBoundingClientRect().height - EVAL_ROW_RESERVE,
+      );
+      const next = Math.min(
+        maxHeight,
+        Math.max(EVAL_ROW_MIN, rowDrag.height + event.clientY - rowDrag.y),
+      );
+      mainEl.style.gridTemplateRows = `${Math.round(next)}px minmax(0, 1fr)`;
+    });
+    const finishRowDrag = () => {
+      if (!rowDrag) return;
+      rowDrag = null;
+      rowResizerEl.classList.remove('dragging');
+      saveRowHeight(dbCardEl.getBoundingClientRect().height);
+      applyEvalRows();
+    };
+    rowResizerEl.addEventListener('pointerup', finishRowDrag);
+    rowResizerEl.addEventListener('pointercancel', finishRowDrag);
+    rowResizerEl.addEventListener('dblclick', () => {
+      try { localStorage.removeItem(ROW_HEIGHT_KEY); } catch (_) { /* ignore */ }
+      mainEl.style.gridTemplateRows = '';
+    });
+    window.addEventListener('resize', () => { if (currentView === 'eval') applyEvalRows(); });
+  }
   let deltaChars = 0;
 
   /* ---------- 两个视图：单页切换，不重连、不换 session、不发第二次请求 ---------- */
@@ -601,6 +692,7 @@
   function setView(next, persist = true) {
     currentView = next === 'eval' ? 'eval' : 'chat';
     document.body.dataset.view = currentView;
+    applyEvalRows();
     $('#brand-label').textContent = 'QueryWeave';
     $('#toggle-view').textContent = currentView === 'eval' ? '‹ 返回对话' : '评测工作台 ›';
     chatSubEl.textContent = currentView === 'eval' ? '实时会话 · 只读观测' : '在线客服';

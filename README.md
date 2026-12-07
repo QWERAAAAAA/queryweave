@@ -80,6 +80,9 @@
 | `delta` / `answer` | 流式输出与最终答案 | 累计 189 字 |
 | `done` | 收尾与成本结算 | `grounded=true`，5580 tokens / ¥0.011 |
 
+右侧「数据库 / 链路」双面板：数据库面板展示意图、决策、槽位与记忆同步；链路面板展示任务图、SSE 事件时间线与逐步执行状态。两个面板之间可**拖动分隔条调节高度**（双击恢复默认），便于查看长事件列表。
+
+![可观测性双面板](assets/10-observability-panels.png)
 
 ![SSE 事件流细节](assets/05-observability-sse.png)
 
